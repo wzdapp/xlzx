@@ -1,0 +1,9 @@
+{
+  "name": "templateMsg",
+  "version": "1.0.0",
+  "description": "模板消息/订阅消息/微信客服消息云函数",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

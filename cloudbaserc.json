@@ -1,0 +1,129 @@
+{
+  "version": "2.0",
+  "envId": "workzs-2g4yygi69cd62f28",
+  "$schema": "https://static.cloudbase.net/cli/cloudbaserc.schema.json",
+  "app": {
+    "buildCommand": "npm run build",
+    "outputDir": "dist",
+    "deployPath": "/"
+  },
+  "functions": [
+    {
+      "name": "wxPay",
+      "runtime": "Nodejs16.13",
+      "timeout": 30,
+      "memorySize": 256,
+      "envVariables": {
+        "PAY_MCH_ID": ""
+      }
+    },
+    {
+      "name": "getOpenId",
+      "runtime": "Nodejs16.13",
+      "timeout": 10,
+      "memorySize": 128
+    },
+    {
+      "name": "getEnvInfo",
+      "runtime": "Nodejs16.13",
+      "timeout": 5,
+      "memorySize": 128
+    },
+    {
+      "name": "templateMsg",
+      "runtime": "Nodejs16.13",
+      "timeout": 10,
+      "memorySize": 128
+    },
+    {
+      "name": "createCollection",
+      "runtime": "Nodejs16.13",
+      "timeout": 10,
+      "memorySize": 128
+    }
+  ],
+  "database": {
+    "rules": [
+      {
+        "collection": "counselors",
+        "read": "auth != null",
+        "write": "auth != null && auth.uid == doc._openid || auth.uid == 'admin'"
+      },
+      {
+        "collection": "courses",
+        "read": "auth != null",
+        "write": "auth != null && auth.uid == 'admin'"
+      },
+      {
+        "collection": "video_courses",
+        "read": "auth != null",
+        "write": "auth != null && auth.uid == 'admin'"
+      },
+      {
+        "collection": "orders",
+        "read": "auth != null && (auth.uid == doc._openid || auth.uid == 'admin')",
+        "write": "auth != null && (auth.uid == doc._openid || auth.uid == 'admin')"
+      },
+      {
+        "collection": "reviews",
+        "read": "auth != null",
+        "write": "auth != null && (auth.uid == doc._openid || auth.uid == 'admin')"
+      },
+      {
+        "collection": "messages",
+        "read": "auth != null && (auth.uid == doc._openid || auth.uid == 'admin')",
+        "write": "auth != null && auth.uid == 'admin'"
+      },
+      {
+        "collection": "feedbacks",
+        "read": "auth != null && auth.uid == 'admin'",
+        "write": "auth != null"
+      },
+      {
+        "collection": "favorites",
+        "read": "auth != null && auth.uid == doc._openid",
+        "write": "auth != null && auth.uid == doc._openid"
+      },
+      {
+        "collection": "users",
+        "read": "auth != null && (auth.uid == doc._openid || auth.uid == 'admin')",
+        "write": "auth != null && (auth.uid == doc._openid || auth.uid == 'admin')"
+      },
+      {
+        "collection": "agents",
+        "read": "auth != null",
+        "write": "auth != null && auth.uid == 'admin'"
+      },
+      {
+        "collection": "venues",
+        "read": "auth != null",
+        "write": "auth != null && auth.uid == 'admin'"
+      },
+      {
+        "collection": "time_slots",
+        "read": "auth != null",
+        "write": "auth != null && auth.uid == 'admin'"
+      },
+      {
+        "collection": "chat_messages",
+        "read": "auth != null && (auth.uid == doc._openid || auth.uid == 'admin')",
+        "write": "auth != null && (auth.uid == doc._openid || auth.uid == 'admin')"
+      },
+      {
+        "collection": "feedback_replies",
+        "read": "auth != null && auth.uid == 'admin'",
+        "write": "auth != null && auth.uid == 'admin'"
+      },
+      {
+        "collection": "sms_codes",
+        "read": "auth != null && auth.uid == 'admin'",
+        "write": "auth != null"
+      },
+      {
+        "collection": "settlements",
+        "read": "auth != null && (auth.uid == doc._openid || auth.uid == 'admin')",
+        "write": "auth != null && auth.uid == 'admin'"
+      }
+    ]
+  }
+}

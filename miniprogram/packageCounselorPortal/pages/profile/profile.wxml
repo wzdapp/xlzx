@@ -1,0 +1,23 @@
+<view class="page-container p-24">
+  <view class="profile-card">
+    <view class="avatar-section">
+      <image class="profile-avatar" src="{{profile.avatar || '/images/default-avatar.png'}}" mode="aspectFill"/>
+      <text class="avatar-name">{{profile.name}}</text>
+      <text class="avatar-title">{{profile.title}}</text>
+    </view>
+    <view class="form-item"><text class="form-label">手机号</text><text class="form-value">{{profile.phone}}</text></view>
+    <view class="form-item"><text class="form-label">邮箱</text><text class="form-value">{{profile.email}}</text></view>
+    <view class="form-item"><text class="form-label">个人简介</text><text class="form-value text-sm">{{profile.bio}}</text></view>
+    <view class="form-item"><text class="form-label">擅长领域</text>
+      <view class="tag-cloud"><text class="tag tag-primary" wx:for="{{profile.tags}}" wx:key="*this">{{item}}</text></view>
+    </view>
+    <view class="form-item"><text class="form-label">单次价格</text><text class="form-value text-error font-bold">¥{{profile.price}}</text></view>
+    <view class="form-item">
+      <text class="form-label">套餐</text>
+      <view class="flex-row gap-12">
+        <text class="text-sm" wx:for="{{profile.packages}}" wx:key="label">{{item.label}}: ¥{{item.price}}</text>
+      </view>
+    </view>
+  </view>
+  <view class="gradient-btn w-full" bindtap="onEdit">编辑资料</view>
+</view>

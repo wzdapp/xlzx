@@ -1,0 +1,7 @@
+.schedule-scroll { white-space: nowrap; }
+.schedule-table { display: inline-flex; flex-direction: column; min-width: 100%; }
+.schedule-row { display: flex; }
+.schedule-header { border-bottom: 2rpx solid var(--border); }
+.schedule-label { width: 100rpx; padding: 16rpx 12rpx; font-size: 24rpx; color: var(--text-muted); text-align: center; flex-shrink: 0; }
+.schedule-col { flex: 1; min-width: 80rpx; text-align: center; padding: 16rpx 4rpx; font-size: 24rpx; color: var(--text-secondary); }
+.schedule-col.active { background: #EEF2FF; color: var(--primary); font-weight: 600; border-radius: var(--radius-sm); }

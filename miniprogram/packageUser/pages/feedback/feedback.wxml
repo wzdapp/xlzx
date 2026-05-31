@@ -1,0 +1,47 @@
+<view class="page-container">
+  <!-- 反馈类型 -->
+  <view class="form-section">
+    <view class="section-label">反馈类型</view>
+    <view class="type-row">
+      <view class="type-item {{feedbackType === item.value ? 'active' : ''}}" wx:for="{{feedbackTypes}}" wx:key="value" data-type="{{item.value}}" bindtap="onTypeChange">
+        <text>{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 反馈内容 -->
+  <view class="form-section">
+    <view class="section-label">反馈内容</view>
+    <textarea class="content-input" value="{{content}}" placeholder="请详细描述您遇到的问题或建议（至少10个字）" bindinput="onContentInput" maxlength="500" auto-height/>
+    <text class="content-count">{{content.length}}/500</text>
+  </view>
+
+  <!-- 图片上传 -->
+  <view class="form-section">
+    <view class="section-label">截图/图片（选填）</view>
+    <view class="image-row">
+      <view class="image-item" wx:for="{{images}}" wx:key="*this" data-src="{{item}}" bindtap="onPreviewImage">
+        <image class="uploaded-img" src="{{item}}" mode="aspectFill"/>
+        <view class="image-remove" data-index="{{index}}" catchtap="onRemoveImage">✕</view>
+      </view>
+      <view class="image-add" wx:if="{{images.length < 4}}" bindtap="onChooseImage">
+        <text class="add-icon">+</text>
+        <text class="add-text">添加图片</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 联系方式 -->
+  <view class="form-section">
+    <view class="section-label">联系方式（选填）</view>
+    <input class="form-input" value="{{contact}}" placeholder="手机号/微信号，方便我们联系您" bindinput="onContactInput" maxlength="30"/>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <button class="submit-btn" bindtap="onSubmit" loading="{{submitting}}">提交反馈</button>
+    <text class="submit-hint">感谢您的反馈，我们会认真对待每一条建议</text>
+  </view>
+
+  <view style="height:40rpx;"></view>
+</view>

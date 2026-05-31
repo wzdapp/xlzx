@@ -1,0 +1,7 @@
+.tab-header { display: flex; padding: 8rpx 24rpx; gap: 40rpx; border-bottom: 1rpx solid var(--border-light); }
+.tab-item { font-size: 28rpx; color: var(--text-secondary); padding: 16rpx 0; }
+.tab-item.active { color: var(--primary); font-weight: 700; border-bottom: 4rpx solid var(--primary); }
+.order-list { padding: 16rpx 24rpx; }
+.order-card { background: #fff; border-radius: var(--radius); padding: 24rpx; margin-bottom: 16rpx; box-shadow: var(--shadow-sm); }
+.order-btns { display: flex; gap: 16rpx; justify-content: flex-end; }
+.reject-btn { padding: 12rpx 32rpx; border-radius: var(--radius); border: 2rpx solid var(--error); color: var(--error); font-size: 24rpx; }

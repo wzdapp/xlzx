@@ -1,0 +1,40 @@
+<view class="page-container">
+  <view class="chat-nav">
+    <view class="nav-back" bindtap="onBack"><text>←</text></view>
+    <view class="nav-info">
+      <image class="nav-avatar" src="{{targetAvatar || '/images/default-avatar.png'}}" mode="aspectFill" />
+      <text class="nav-name">{{targetName}}</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="msg-scroll" scroll-into-view="{{scrollToView}}" scroll-with-animation>
+    <view wx:if="{{loading}}" class="loading-wrap"><text class="loading-text">加载中...</text></view>
+
+    <view wx:if="{{!loading && messages.length === 0}}" class="empty-msg">
+      <text class="empty-icon">💬</text>
+      <text class="empty-text">等待来访者消息</text>
+    </view>
+
+    <view class="msg-list">
+      <view class="msg-item {{item.isSelf ? 'self' : 'other'}}" wx:for="{{messages}}" wx:key="_id" id="msg-{{index}}">
+        <view wx:if="{{index === 0 || (item.createTime - messages[index-1].createTime) > 300000}}" class="msg-time-divider">
+          <text>{{item.timeLabel}}</text>
+        </view>
+        <view class="msg-bubble {{item.isSelf ? 'self-bubble' : 'other-bubble'}} {{item.type === 'image' ? 'img-bubble' : ''}}">
+          <image wx:if="{{item.type === 'image'}}" class="msg-image" src="{{item.content}}" mode="widthFix" data-url="{{item.content}}" bindtap="onPreviewImage" />
+          <text wx:else class="msg-text">{{item.content}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="input-bar">
+    <view class="input-wrap">
+      <view class="input-btn" bindtap="onSendImage"><text>🖼️</text></view>
+      <input class="msg-input" placeholder="输入回复..." value="{{inputText}}" bindinput="onInputChange" confirm-type="send" bindconfirm="onSend" adjust-position="{{false}}" />
+      <view class="send-btn {{inputText ? 'active' : ''}}" bindtap="onSend">
+        <text>发送</text>
+      </view>
+    </view>
+  </view>
+</view>

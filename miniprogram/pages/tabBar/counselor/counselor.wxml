@@ -1,0 +1,119 @@
+<!--咨询师列表-->
+<wxs module="f" src="../../../utils/filter.wxs"></wxs>
+<view class="page-container">
+  <!-- 顶部搜索栏 -->
+  <view class="counselor-search-bar" wx:if="{{keyword}}">
+    <view class="search-tag">
+      <text>搜索：{{keyword}}</text>
+      <text class="search-tag-close" bindtap="onClearSearch">✕</text>
+    </view>
+  </view>
+
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <view class="filter-item {{activeFilter==='city' && showFilterPanel ? 'active' : ''}} {{filters.city !== 'all' ? 'has-value' : ''}}" data-type="city" bindtap="onFilterTap">
+      <text>{{filters.city === 'all' ? '城市' : filters.city === 'huizhou' ? '惠州' : filters.city === 'shenzhen' ? '深圳' : '广州'}}</text>
+      <text class="filter-arrow">▾</text>
+    </view>
+    <view class="filter-item {{activeFilter==='serviceType' && showFilterPanel ? 'active' : ''}} {{filters.serviceType !== 'all' ? 'has-value' : ''}}" data-type="serviceType" bindtap="onFilterTap">
+      <text>{{filters.serviceType === 'all' ? '服务方式' : (filters.serviceType === 'online' ? '线上视频' : '线下面询')}}</text>
+      <text class="filter-arrow">▾</text>
+    </view>
+    <view class="filter-item {{activeFilter==='priceRange' && showFilterPanel ? 'active' : ''}} {{filters.priceRange !== 'all' ? 'has-value' : ''}}" data-type="priceRange" bindtap="onFilterTap">
+      <text>{{filters.priceRange === 'all' ? '价格' : (filters.priceRange === '0-200' ? '¥200以下' : filters.priceRange === '200-500' ? '¥200-500' : filters.priceRange === '500-1000' ? '¥500-1000' : '¥1000+')}}</text>
+      <text class="filter-arrow">▾</text>
+    </view>
+    <view class="filter-item {{activeFilter==='rating' && showFilterPanel ? 'active' : ''}} {{filters.rating !== 'all' ? 'has-value' : ''}}" data-type="rating" bindtap="onFilterTap">
+      <text>{{filters.rating === 'all' ? '评分' : (filters.rating + '分以上')}}</text>
+      <text class="filter-arrow">▾</text>
+    </view>
+  </view>
+
+  <!-- 筛选面板 -->
+  <view class="filter-mask {{showFilterPanel ? 'show' : ''}}" bindtap="onCloseFilter"></view>
+  <view class="filter-panel {{showFilterPanel ? 'show' : ''}}">
+    <view class="filter-panel-header">
+      <text>{{activeFilter === 'city' ? '选择城市' : activeFilter === 'serviceType' ? '选择服务方式' : activeFilter === 'priceRange' ? '选择价格区间' : '选择最低评分'}}</text>
+      <text class="filter-clear" bindtap="onClearAllFilters" wx:if="{{filters.city !== 'all' || filters.serviceType !== 'all' || filters.priceRange !== 'all' || filters.rating !== 'all'}}">清除筛选</text>
+    </view>
+    <view class="filter-options">
+      <view class="filter-option {{filters[activeFilter] === item.value ? 'active' : ''}}"
+        wx:for="{{filterOptions[activeFilter]}}" wx:key="value"
+        data-value="{{item.value}}" bindtap="onFilterSelect">{{item.label}}</view>
+    </view>
+  </view>
+
+  <!-- 排序和结果计数 -->
+  <view class="sort-bar" wx:if="{{counselors.length > 0}}">
+    <text class="result-count">共 {{counselors.length}} 位咨询师</text>
+    <view class="sort-options">
+      <text class="sort-active">评分优先</text>
+    </view>
+  </view>
+
+  <!-- 骨架屏 -->
+  <view class="counselor-list" wx:if="{{firstLoading}}">
+    <view class="counselor-item skeleton-item" wx:for="{{[1,2,3,4,5]}}" wx:key="*this">
+      <view class="skeleton skeleton-circle" style="width:120rpx;height:120rpx;"></view>
+      <view class="flex-1 ml-16">
+        <view class="skeleton skeleton-text" style="width:160rpx;"></view>
+        <view class="skeleton skeleton-text" style="width:260rpx;margin-top:8rpx;"></view>
+        <view class="skeleton skeleton-text" style="width:200rpx;margin-top:8rpx;"></view>
+      </view>
+      <view class="skeleton skeleton-btn" style="width:120rpx;height:64rpx;"></view>
+    </view>
+  </view>
+
+  <!-- 列表 -->
+  <scroll-view wx:else scroll-y enhanced show-scrollbar="{{false}}" class="list-scroll" bindscrolltolower="onLoadMore" refresher-enabled refresher-triggered="{{refreshing}}" bindrefresherrefresh="onRefresh" refresher-background="#F8FAFC">
+    <view class="counselor-list">
+      <view class="counselor-item animate-fadeIn card-hover" wx:for="{{counselors}}" wx:key="_id"
+        data-id="{{item._id}}" bindtap="onCounselorTap"
+        style="animation-delay: {{index * 0.04}}s;">
+        <image class="counselor-avatar avatar-lg" src="{{item.avatar || '/images/default-avatar.png'}}" mode="aspectFill"/>
+        <view class="counselor-main flex-1">
+          <view class="flex items-center justify-between">
+            <view class="flex items-center gap-8">
+              <text class="counselor-name">{{item.name}}</text>
+              <text class="counselor-title-tag">{{item.title}}</text>
+            </view>
+            <view class="flex items-center">
+              <text class="text-xs text-muted mr-4">{{item.serviceType === 'online' ? '线上' : '线下'}}</text>
+            </view>
+          </view>
+          <view class="counselor-rating-row">
+            <text class="stars">★★★★★</text>
+            <text class="star-rating">{{f.getStarDisplay(item.rating)}}</text>
+            <text class="text-xs text-muted ml-8">| {{item.serviceCount || 0}}次咨询</text>
+          </view>
+          <view class="counselor-tags-row">
+            <text class="tag tag-pill tag-primary" wx:for="{{item.tags || []}}" wx:for-item="tag" wx:key="*this" wx:if="{{index < 4}}">{{tag}}</text>
+          </view>
+          <view class="counselor-bottom-row">
+            <text class="counselor-desc text-ellipsis">{{item.description || '资深心理咨询师，擅长解决各类心理困扰'}}</text>
+            <view class="counselor-price-wrap">
+              <text class="price-symbol">¥</text>
+              <text class="price-value">{{item.price || 299}}</text>
+              <text class="price-unit">/次</text>
+            </view>
+          </view>
+        </view>
+        <view class="book-btn gradient-btn gradient-btn-sm ripple" catchtap="onAppointmentTap" data-id="{{item._id}}">预约</view>
+      </view>
+    </view>
+
+    <view class="loading-more" wx:if="{{loading && !firstLoading}}">
+      <view class="loading-spin"></view>
+      <text class="text-sm text-muted ml-12">加载中...</text>
+    </view>
+    <view class="no-more" wx:if="{{!hasMore && counselors.length > 10}}">— 已经到底了 —</view>
+
+    <view class="empty-state" wx:if="{{counselors.length === 0 && !firstLoading && !loading}}">
+      <text class="empty-icon">🔍</text>
+      <text class="empty-text">暂无符合条件的咨询师</text>
+      <text class="empty-subtext">试试调整筛选条件</text>
+    </view>
+
+    <view style="height:60rpx;"></view>
+  </scroll-view>
+</view>

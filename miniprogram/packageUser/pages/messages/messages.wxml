@@ -1,0 +1,39 @@
+<view class="page-container">
+  <!-- 分类tab -->
+  <view class="tab-row">
+    <view class="tab-item {{activeTab === index ? 'active' : ''}}" wx:for="{{tabs}}" wx:key="*this" data-index="{{index}}" bindtap="onTabTap">
+      <text>{{item}}</text>
+    </view>
+    <view class="tab-right" bindtap="onMarkAllRead">
+      <text class="mark-read">全部已读</text>
+    </view>
+  </view>
+
+  <!-- 消息列表 -->
+  <view wx:if="{{!loading && messages.length > 0}}" class="msg-list">
+    <view class="msg-item {{item.read ? '' : 'unread'}}" wx:for="{{messages}}" wx:key="_id" data-id="{{item._id}}" bindtap="onMsgTap">
+      <view class="msg-icon-wrap">
+        <text class="msg-icon">{{item.type === 'system' ? '🔔' : item.type === 'order' ? '📋' : '💬'}}</text>
+      </view>
+      <view class="msg-content">
+        <view class="msg-title-row">
+          <text class="msg-type">{{item.typeLabel}}</text>
+          <text class="msg-time">{{item.timeLabel}}</text>
+        </view>
+        <text class="msg-text">{{item.title || item.content || '暂无内容'}}</text>
+      </view>
+      <view class="msg-dot" wx:if="{{!item.read}}"></view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{!loading && messages.length === 0}}" class="empty-state">
+    <text class="empty-icon">📭</text>
+    <text class="empty-text">暂无消息</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <text class="loading-text">加载中...</text>
+  </view>
+</view>

@@ -1,0 +1,7 @@
+.earnings-header { position: relative; padding: 24rpx; }
+.header-bg-earnings { position: absolute; top: 0; left: 0; right: 0; height: 320rpx; background: linear-gradient(160deg, #10B981, #059669); border-radius: 0 0 48rpx 48rpx; }
+.earnings-content { position: relative; z-index: 1; }
+.earnings-total { font-size: 56rpx; font-weight: 900; color: #fff; display: block; margin: 8rpx 0 16rpx; }
+.earnings-sub { display: flex; gap: 32rpx; }
+.tx-list { padding: 0 24rpx; }
+.tx-item { background: #fff; border-radius: var(--radius); padding: 20rpx 24rpx; margin-bottom: 12rpx; box-shadow: var(--shadow-sm); }

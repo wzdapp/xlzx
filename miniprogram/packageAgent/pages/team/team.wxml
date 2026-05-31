@@ -1,0 +1,16 @@
+<view class="page-container p-24">
+  <text class="section-title">团队咨询师 ({{counselors.length}})</text>
+  <view class="team-list mt-16">
+    <view class="team-item card" wx:for="{{counselors}}" wx:key="_id" style="margin:0 0 16rpx;">
+      <view class="flex-row justify-between items-center">
+        <view class="flex-row items-center gap-12">
+          <image class="avatar-md" src="{{item.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"/>
+          <view><text class="font-semibold">{{item.name}}</text><text class="text-xs text-muted" style="display:block;">📍 {{item.city}} · ⭐{{item.rating}}</text></view>
+        </view>
+        <text class="text-error font-bold">¥{{item.revenue}}</text>
+      </view>
+      <view class="flex-row justify-between mt-12"><text class="text-sm text-muted">{{item.orders}}单</text><view class="outline-btn" style="padding:8rpx 24rpx;font-size:22rpx;" data-id="{{item._id}}" bindtap="onViewDetail">查看详情</view></view>
+    </view>
+    <view wx:if="{{counselors.length === 0 && !loading}}" class="empty-hint"><text class="text-muted">暂无咨询师</text></view>
+  </view>
+</view>

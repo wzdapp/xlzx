@@ -1,0 +1,117 @@
+<!--预约页面-->
+<view class="page-container">
+  <!-- 步骤条 -->
+  <view class="steps-bar">
+    <view class="step {{index + 1 <= step ? 'active' : ''}} {{index + 1 < step ? 'done' : ''}}" wx:for="{{steps}}" wx:key="*this">
+      <view class="step-circle">{{index + 1 <= step ? (index + 1 < step ? '✓' : index + 1) : index + 1}}</view>
+      <text class="step-label">{{item}}</text>
+      <view class="step-line" wx:if="{{index < 2}}"></view>
+    </view>
+  </view>
+
+  <!-- Step 1: 选择时间 -->
+  <view class="step-content" wx:if="{{step === 1}}">
+    <view class="section-label">选择日期</view>
+    <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="date-scroll">
+      <view class="date-item {{selectedDate === item.date ? 'active' : ''}}" wx:for="{{dates}}" wx:key="date" data-date="{{item.date}}" bindtap="onDateSelect">
+        <text class="date-week">{{item.week}}</text>
+        <text class="date-day">{{item.day}}</text>
+      </view>
+    </scroll-view>
+
+    <view class="section-label mt-32">选择时间</view>
+    <view class="time-grid">
+      <view class="time-slot {{selectedTime === item.time ? 'active' : ''}} {{!item.available ? 'disabled' : ''}}"
+        wx:for="{{timeSlots}}" wx:key="time"
+        data-time="{{item.time}}" data-available="{{item.available}}" bindtap="onTimeSelect">
+        <text>{{item.time}}</text>
+        <text class="time-status">{{item.available ? '可约' : '已约'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Step 2: 选择场地 -->
+  <view class="step-content" wx:if="{{step === 2}}">
+    <view class="section-label">服务方式</view>
+    <view class="service-type-options">
+      <view class="service-option {{serviceType === 'online' ? 'active' : ''}}" data-type="online" bindtap="onServiceTypeChange">
+        <text class="service-option-icon">📹</text>
+        <view>
+          <text class="service-option-name">线上视频咨询</text>
+          <text class="service-option-desc">通过视频通话进行，方便快捷</text>
+        </view>
+      </view>
+      <view class="service-option {{serviceType === 'offline' ? 'active' : ''}}" data-type="offline" bindtap="onServiceTypeChange">
+        <text class="service-option-icon">🏢</text>
+        <view>
+          <text class="service-option-name">线下面询</text>
+          <text class="service-option-desc">在安全公共场所进行</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-label mt-32" wx:if="{{serviceType === 'offline'}}">选择场地</view>
+    <view class="venue-list" wx:if="{{serviceType === 'offline'}}">
+      <view class="venue-item {{selectedVenue && selectedVenue._id === item._id ? 'active' : ''}}" wx:for="{{venues}}" wx:key="_id" data-venue="{{item}}" bindtap="onVenueSelect">
+        <text class="venue-name">🏢 {{item.name}}</text>
+        <text class="venue-addr">📍 {{item.address}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Step 3: 确认预约 -->
+  <view class="step-content" wx:if="{{step === 3}}">
+    <view class="confirm-card">
+      <text class="confirm-title">预约确认</text>
+      <view class="confirm-item"><text class="confirm-label">咨询师</text><text class="confirm-value">{{orderInfo.counselorName}}</text></view>
+      <view class="confirm-item"><text class="confirm-label">日期</text><text class="confirm-value">{{orderInfo.date}}</text></view>
+      <view class="confirm-item"><text class="confirm-label">时间</text><text class="confirm-value">{{orderInfo.time}}</text></view>
+      <view class="confirm-item"><text class="confirm-label">方式</text><text class="confirm-value">{{orderInfo.serviceType}}</text></view>
+      <view class="confirm-item"><text class="confirm-label">场地</text><text class="confirm-value">{{orderInfo.venue}}</text></view>
+      <view class="divider"></view>
+      <view class="confirm-item">
+        <text class="confirm-label">费用</text>
+        <text class="confirm-price">¥{{orderInfo.price}}</text>
+      </view>
+    </view>
+
+    <view class="notice-card">
+      <text class="notice-title">📋 注意事项</text>
+      <text class="notice-text">• 请提前5分钟进入咨询室</text>
+      <text class="notice-text">• 如需取消请提前24小时操作</text>
+      <text class="notice-text">• 咨询过程将全程保密</text>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="step-footer">
+    <view class="footer-btn outline-btn" wx:if="{{step > 1}}" bindtap="onPrevStep">上一步</view>
+    <view class="footer-btn gradient-btn flex-1" bindtap="{{step === 3 ? 'onSubmit' : 'onNextStep'}}">
+      {{step === 3 ? '提交预约' : '下一步'}}
+    </view>
+  </view>
+</view>
+
+<!-- 录音授权弹窗 -->
+<view class="modal-mask {{showRecordingModal ? 'show' : ''}}" bindtap="onRecordingModalClose"></view>
+<view class="recording-modal {{showRecordingModal ? 'show' : ''}}">
+  <view class="recording-modal-header">
+    <text class="modal-title">录音授权确认</text>
+    <text class="modal-close" bindtap="onRecordingModalClose">✕</text>
+  </view>
+  <text class="modal-desc">根据平台规定，心理咨询服务将进行全程录音。录音仅用于服务质量监管和专业督导，内容将严格保密。</text>
+  <view class="modal-options">
+    <view class="modal-option {{recordingAgreed ? 'active' : ''}}" bindtap="onRecordingAgree">
+      <text class="option-radio {{recordingAgreed ? 'checked' : ''}}"></text>
+      <text>同意授权录音</text>
+    </view>
+    <view class="modal-option {{!recordingAgreed ? 'active' : ''}}" bindtap="onRecordingDisagree">
+      <text class="option-radio {{!recordingAgreed ? 'checked' : ''}}"></text>
+      <text>不同意录音</text>
+    </view>
+  </view>
+  <view class="modal-buttons">
+    <view class="modal-btn outline-btn" bindtap="onRecordingModalClose">取消</view>
+    <view class="modal-btn gradient-btn" bindtap="confirmPayment">确认支付 ¥{{price}}</view>
+  </view>
+</view>

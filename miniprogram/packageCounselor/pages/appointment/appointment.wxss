@@ -1,0 +1,116 @@
+.steps-bar { display: flex; padding: 32rpx 24rpx; background: #fff; }
+.step { display: flex; flex-direction: column; align-items: center; flex: 1; position: relative; }
+.step-circle {
+  width: 56rpx; height: 56rpx; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24rpx; font-weight: 700;
+  background: var(--border-light); color: var(--text-muted);
+  z-index: 2;
+}
+.step.active .step-circle { background: var(--primary); color: #fff; }
+.step.done .step-circle { background: var(--success); color: #fff; }
+.step-label { font-size: 22rpx; color: var(--text-secondary); margin-top: 8rpx; }
+.step.active .step-label { color: var(--primary); font-weight: 600; }
+.step-line { position: absolute; top: 28rpx; left: 60%; right: -40%; height: 3rpx; background: var(--border-light); z-index: 1; }
+.step.done .step-line { background: var(--success); }
+
+.step-content { padding: 24rpx; padding-bottom: 160rpx; }
+
+.section-label { font-size: 28rpx; font-weight: 700; color: var(--text); margin-bottom: 16rpx; }
+
+/* ========== Date ========== */
+.date-scroll { padding: 8rpx 0; }
+.date-item {
+  display: inline-flex; flex-direction: column; align-items: center;
+  width: 100rpx; padding: 16rpx 0; margin-right: 16rpx;
+  border-radius: var(--radius); border: 2rpx solid var(--border-light);
+}
+.date-item.active { background: #EEF2FF; border-color: var(--primary); }
+.date-week { font-size: 22rpx; color: var(--text-muted); }
+.date-item.active .date-week { color: var(--primary); }
+.date-day { font-size: 36rpx; font-weight: 700; color: var(--text); margin-top: 4rpx; }
+.date-item.active .date-day { color: var(--primary); }
+
+/* ========== Time ========== */
+.time-grid { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.time-slot {
+  width: calc(33.33% - 11rpx); padding: 20rpx 0;
+  text-align: center; border-radius: var(--radius-sm);
+  background: var(--border-light); font-size: 26rpx; color: var(--text);
+  display: flex; flex-direction: column;
+}
+.time-slot.active { background: #EEF2FF; color: var(--primary); border: 2rpx solid var(--primary); }
+.time-slot.disabled { background: #F1F5F9; color: var(--text-muted); }
+.time-status { font-size: 20rpx; margin-top: 4rpx; }
+
+/* ========== Service Type ========== */
+.service-type-options { display: flex; flex-direction: column; gap: 16rpx; }
+.service-option {
+  display: flex; align-items: center; gap: 16rpx;
+  padding: 24rpx; border-radius: var(--radius);
+  border: 2rpx solid var(--border-light);
+}
+.service-option.active { border-color: var(--primary); background: #EEF2FF; }
+.service-option-icon { font-size: 44rpx; }
+.service-option-name { font-size: 28rpx; font-weight: 600; display: block; }
+.service-option-desc { font-size: 22rpx; color: var(--text-muted); display: block; margin-top: 4rpx; }
+
+.venue-item {
+  padding: 24rpx; border-radius: var(--radius); border: 2rpx solid var(--border-light);
+  margin-bottom: 12rpx;
+}
+.venue-item.active { border-color: var(--primary); background: #EEF2FF; }
+.venue-name { font-size: 26rpx; font-weight: 600; display: block; }
+.venue-addr { font-size: 22rpx; color: var(--text-muted); display: block; margin-top: 4rpx; }
+
+/* ========== Confirm ========== */
+.confirm-card {
+  background: #fff; border-radius: var(--radius); padding: 32rpx;
+  box-shadow: var(--shadow); margin-bottom: 24rpx;
+}
+.confirm-title { font-size: 32rpx; font-weight: 700; display: block; margin-bottom: 24rpx; }
+.confirm-item { display: flex; justify-content: space-between; padding: 12rpx 0; }
+.confirm-label { font-size: 26rpx; color: var(--text-secondary); }
+.confirm-value { font-size: 26rpx; font-weight: 600; }
+.confirm-price { font-size: 36rpx; font-weight: 800; color: var(--error); }
+
+.notice-card {
+  background: #FFFBEB; border-radius: var(--radius); padding: 24rpx;
+}
+.notice-title { font-size: 26rpx; font-weight: 600; display: block; margin-bottom: 8rpx; }
+.notice-text { font-size: 24rpx; color: var(--text-secondary); display: block; line-height: 2; }
+
+/* ========== Footer ========== */
+.step-footer {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  padding: 16rpx 24rpx; padding-bottom: calc(env(safe-area-inset-bottom) + 16rpx);
+  background: #fff; display: flex; gap: 16rpx;
+  box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.06); z-index: 50;
+}
+.footer-btn { padding: 20rpx 32rpx; border-radius: var(--radius); font-size: 28rpx; text-align: center; }
+
+/* ========== Recording Modal ========== */
+.modal-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 400; opacity: 0; visibility: hidden; transition: all 0.3s; }
+.modal-mask.show { opacity: 1; visibility: visible; }
+
+.recording-modal {
+  position: fixed; bottom: 0; left: 0; right: 0; background: #fff; z-index: 401;
+  border-radius: 40rpx 40rpx 0 0; padding: 40rpx 32rpx 32rpx;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 32rpx);
+  transform: translateY(100%); transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.recording-modal.show { transform: translateY(0); }
+
+.recording-modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12rpx; }
+.modal-title { font-size: 32rpx; font-weight: 700; }
+.modal-close { font-size: 36rpx; color: var(--text-muted); padding: 8rpx; }
+.modal-desc { font-size: 24rpx; color: var(--text-secondary); display: block; margin-bottom: 24rpx; line-height: 1.8; }
+
+.modal-options { display: flex; flex-direction: column; gap: 16rpx; margin-bottom: 24rpx; }
+.modal-option { display: flex; align-items: center; gap: 12rpx; padding: 20rpx; border-radius: var(--radius); background: var(--border-light); font-size: 26rpx; }
+.modal-option.active { background: #EEF2FF; }
+.option-radio { width: 36rpx; height: 36rpx; border-radius: 50%; border: 2rpx solid var(--border); flex-shrink: 0; }
+.option-radio.checked { background: var(--primary); border-color: var(--primary); }
+
+.modal-buttons { display: flex; gap: 16rpx; }
+.modal-btn { flex: 1; padding: 20rpx; text-align: center; border-radius: var(--radius); font-size: 28rpx; }

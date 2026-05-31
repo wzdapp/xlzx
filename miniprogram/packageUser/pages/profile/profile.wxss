@@ -1,0 +1,47 @@
+.profile-card { background: #fff; border-radius: var(--radius); margin: 24rpx; padding: 32rpx; box-shadow: var(--shadow); }
+
+/* 头像 */
+.avatar-section {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 32rpx 0;
+}
+.avatar-picker-btn {
+  display: flex; flex-direction: column; align-items: center;
+  background: none; border: none; padding: 0; line-height: 1;
+}
+.avatar-picker-btn::after { border: none; }
+.profile-avatar {
+  width: 140rpx; height: 140rpx; border-radius: 50%;
+  border: 4rpx solid var(--primary);
+}
+.avatar-tip { font-size: 22rpx; color: var(--primary); margin-top: 12rpx; }
+
+/* 表单 */
+.form-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 28rpx 0; border-bottom: 1rpx solid var(--border-light);
+}
+.form-label { font-size: 28rpx; color: var(--text); white-space: nowrap; }
+
+.nickname-input-inline {
+  flex: 1; text-align: right;
+  font-size: 26rpx; color: var(--text);
+  height: 56rpx;
+}
+
+.phone-btn-inline {
+  background: none; border: none; padding: 0;
+  font-size: 26rpx; color: var(--primary);
+  line-height: 1.5;
+}
+.phone-btn-inline::after { border: none; }
+
+.form-value { font-size: 26rpx; color: var(--text-muted); }
+
+/* 保存按钮 */
+.save-btn { margin: 32rpx 24rpx; padding: 24rpx; text-align: center; }
+.gradient-btn {
+  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  color: #fff; border-radius: var(--radius);
+  font-size: 30rpx; font-weight: 600;
+}

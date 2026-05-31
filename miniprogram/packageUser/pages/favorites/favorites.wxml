@@ -1,0 +1,63 @@
+<view class="page-container">
+  <!-- 分类Tab -->
+  <view class="tab-row">
+    <view class="tab-item {{activeTab === index ? 'active' : ''}}" wx:for="{{tabs}}" wx:key="*this" data-index="{{index}}" bindtap="onTabTap">
+      <text>{{item}}</text>
+    </view>
+    <view class="tab-right" bindtap="onToggleManage">
+      <text class="manage-btn">{{manageMode ? '完成' : '管理'}}</text>
+    </view>
+  </view>
+
+  <!-- 收藏列表 -->
+  <view wx:if="{{!loading && filteredFavorites && filteredFavorites.length > 0}}" class="fav-list">
+    <view class="fav-item" wx:for="{{filteredFavorites}}" wx:key="_id" data-id="{{item._id}}" data-type="{{item.targetType}}" data-targetid="{{item.targetId}}" bindtap="onItemTap">
+      <!-- 多选框 -->
+      <view wx:if="{{manageMode}}" class="fav-checkbox" data-id="{{item._id}}" catchtap="onToggleSelect">
+        <view class="checkbox-box {{selectedIds.indexOf(item._id) > -1 ? 'checked' : ''}}">
+          <text wx:if="{{selectedIds.indexOf(item._id) > -1}">✓</text>
+        </view>
+      </view>
+
+      <image class="fav-cover" src="{{item.targetCover || '/images/default-avatar.png'}}" mode="aspectFill" />
+      <view class="fav-info">
+        <view class="fav-top">
+          <text class="fav-name">{{item.targetName || '未命名'}}</text>
+          <view class="fav-type-tag">
+            <text>{{item.typeIcon}} {{item.typeLabel}}</text>
+          </view>
+        </view>
+        <view class="fav-bottom">
+          <text wx:if="{{item.targetPrice > 0}}" class="fav-price">¥{{item.targetPrice}}</text>
+          <text wx:else class="fav-price" style="color:#10B981">免费</text>
+          <text class="fav-time">{{item.timeLabel}}</text>
+        </view>
+      </view>
+
+      <!-- 删除按钮 -->
+      <view wx:if="{{!manageMode}}" class="fav-delete" data-id="{{item._id}}" catchtap="onRemove">
+        <text>×</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{!loading && (!filteredFavorites || filteredFavorites.length === 0)}}" class="empty-state">
+    <text class="empty-icon">💝</text>
+    <text class="empty-text">暂无收藏内容</text>
+    <text class="empty-sub">快去发现喜欢的咨询师和课程吧</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 批量操作栏 -->
+  <view wx:if="{{manageMode}}" class="batch-bar">
+    <text class="batch-count">已选 {{selectedIds.length || 0}} 项</text>
+    <view class="batch-delete {{(selectedIds && selectedIds.length > 0) ? '' : 'disabled'}}" bindtap="onBatchRemove">
+      <text>删除</text>
+    </view>
+  </view>
+</view>

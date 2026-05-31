@@ -1,0 +1,18 @@
+@import '../../../../pages/tabBar/courses/courses.wxss';
+.order-list { padding: 16rpx 24rpx; }
+.order-card {
+  background: #fff; border-radius: var(--radius); padding: 24rpx;
+  margin-bottom: 16rpx; box-shadow: var(--shadow-sm);
+  opacity: 0; animation: fadeIn 0.4s ease forwards;
+}
+.order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12rpx; }
+.order-counselor { font-size: 28rpx; font-weight: 600; }
+.order-status { font-size: 24rpx; font-weight: 600; }
+.order-body text { display: block; font-size: 24rpx; color: var(--text-secondary); line-height: 1.8; }
+.order-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 16rpx; padding-top: 16rpx; border-top: 1rpx solid var(--border-light); }
+.order-price { font-size: 32rpx; font-weight: 700; color: var(--error); }
+.order-actions { display: flex; gap: 12rpx; }
+.order-action { padding: 10rpx 24rpx; font-size: 24rpx; border-radius: 8rpx; }
+.order-action.primary-btn { background: linear-gradient(135deg, #6366F1, #8B5CF6); color: #fff; font-weight: 500; }
+.order-action.cancel-btn { color: var(--text-muted); }
+.order-action.outline-btn { background: var(--border-light); color: var(--text-secondary); }

@@ -1,0 +1,75 @@
+.page-container { min-height: 100vh; background: #F8FAFC; padding-bottom: 40rpx; }
+
+.balance-card { margin: 24rpx; padding: 32rpx; background: linear-gradient(135deg, #6366F1, #8B5CF6); border-radius: 24rpx; }
+.balance-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12rpx; }
+.balance-label { font-size: 26rpx; color: rgba(255,255,255,0.8); }
+.bank-info { display: flex; align-items: center; gap: 4rpx; }
+.bank-label { font-size: 24rpx; color: rgba(255,255,255,0.9); }
+.bank-arrow { font-size: 28rpx; color: rgba(255,255,255,0.6); }
+.balance-value { font-size: 64rpx; font-weight: 700; color: #fff; display: block; margin-bottom: 24rpx; }
+.balance-meta { display: flex; align-items: center; margin-bottom: 24rpx; }
+.meta-item { flex: 1; }
+.meta-label { font-size: 24rpx; color: rgba(255,255,255,0.7); display: block; margin-bottom: 4rpx; }
+.meta-value { font-size: 32rpx; color: #fff; font-weight: 600; }
+.meta-divider { width: 1rpx; height: 40rpx; background: rgba(255,255,255,0.2); }
+.withdraw-btn { background: #fff; padding: 20rpx 0; border-radius: 40rpx; text-align: center; }
+.withdraw-btn text { font-size: 30rpx; color: #6366F1; font-weight: 600; }
+.withdraw-btn.disabled { opacity: 0.5; }
+
+.section { background: #fff; margin: 16rpx; border-radius: 20rpx; overflow: hidden; }
+.section-header { padding: 24rpx 32rpx 0; font-size: 30rpx; font-weight: 600; color: #1E293B; }
+
+.tab-row { display: flex; padding: 16rpx 32rpx 0; }
+.tab-item { padding: 10rpx 24rpx; border-radius: 20rpx; margin-right: 16rpx; background: #F1F5F9; }
+.tab-item text { font-size: 24rpx; color: #64748B; }
+.tab-item.active { background: #EEF2FF; }
+.tab-item.active text { color: #6366F1; font-weight: 500; }
+
+.settle-list { padding: 0 32rpx 16rpx; }
+.settle-item { display: flex; justify-content: space-between; align-items: center; padding: 20rpx 0; border-bottom: 1rpx solid #F8FAFC; }
+.settle-item:last-child { border-bottom: none; }
+.settle-left { flex: 1; }
+.settle-title { font-size: 28rpx; color: #1E293B; display: block; }
+.settle-time { font-size: 24rpx; color: #94A3B8; display: block; margin-top: 4rpx; }
+.settle-bank { font-size: 22rpx; color: #94A3B8; display: block; margin-top: 2rpx; }
+.settle-right { text-align: right; }
+.settle-amount { font-size: 30rpx; font-weight: 600; color: #EF4444; display: block; }
+.settle-status { font-size: 24rpx; margin-top: 4rpx; display: block; }
+
+.empty-mini { padding: 60rpx 0; text-align: center; }
+.empty-mini .empty-text { font-size: 26rpx; color: #94A3B8; }
+
+.loading-state { display: flex; justify-content: center; padding: 200rpx 0; }
+.loading-text { font-size: 28rpx; color: #94A3B8; }
+
+/* 提现弹窗 */
+.overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 300; display: none; }
+.overlay.show { display: block; }
+.mask { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); }
+.panel { position: absolute; bottom: 0; left: 0; right: 0; background: #fff; border-radius: 32rpx 32rpx 0 0; }
+.panel-header { display: flex; justify-content: space-between; align-items: center; padding: 32rpx; border-bottom: 1rpx solid #F1F5F9; }
+.panel-title { font-size: 34rpx; font-weight: 700; color: #1E293B; }
+.panel-close { font-size: 36rpx; color: #94A3B8; }
+
+.panel-body { padding: 28rpx 32rpx; }
+.panel-label { font-size: 26rpx; color: #64748B; display: block; margin-bottom: 20rpx; }
+.amount-input-wrap { display: flex; align-items: center; border-bottom: 2rpx solid #6366F1; padding-bottom: 12rpx; margin-bottom: 16rpx; }
+.amount-symbol { font-size: 48rpx; font-weight: 700; color: #1E293B; margin-right: 8rpx; }
+.amount-input { flex: 1; font-size: 48rpx; font-weight: 700; color: #1E293B; }
+.amount-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28rpx; }
+.amount-tag { padding: 8rpx 20rpx; background: #EEF2FF; border-radius: 16rpx; }
+.amount-tag text { color: #6366F1; font-size: 24rpx; }
+.amount-hint text { font-size: 24rpx; color: #94A3B8; }
+
+.bank-card { background: #F8FAFC; padding: 20rpx; border-radius: 16rpx; margin-bottom: 16rpx; }
+.bank-card-label { font-size: 24rpx; color: #94A3B8; display: block; margin-bottom: 8rpx; }
+.bank-card-info { display: flex; justify-content: space-between; align-items: center; }
+.bank-card-bank { font-size: 28rpx; color: #1E293B; }
+.bank-card-no { font-size: 26rpx; color: #64748B; }
+
+.arrive-hint { text-align: center; }
+.arrive-hint text { font-size: 24rpx; color: #94A3B8; }
+
+.panel-footer { display: flex; gap: 20rpx; padding: 24rpx 32rpx; padding-bottom: calc(24rpx + env(safe-area-inset-bottom)); border-top: 1rpx solid #F1F5F9; }
+.btn-cancel { flex: 1; height: 80rpx; background: #F1F5F9; border-radius: 40rpx; display: flex; align-items: center; justify-content: center; font-size: 28rpx; color: #64748B; border: none; }
+.btn-confirm { flex: 1; height: 80rpx; background: linear-gradient(135deg, #6366F1, #8B5CF6); border-radius: 40rpx; display: flex; align-items: center; justify-content: center; font-size: 28rpx; color: #fff; border: none; }

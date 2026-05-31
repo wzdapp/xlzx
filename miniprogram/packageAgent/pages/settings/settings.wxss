@@ -1,0 +1,25 @@
+.agent-info-card { background: #fff; border-radius: var(--radius); padding: 24rpx; box-shadow: var(--shadow); }
+.info-row { display: flex; justify-content: space-between; padding: 16rpx 0; border-bottom: 1rpx solid var(--border-light); font-size: 26rpx; }
+.info-row:last-child { border-bottom: none; }
+.menu-list { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+.menu-item { display: flex; justify-content: space-between; padding: 28rpx 24rpx; border-bottom: 1rpx solid var(--border-light); font-size: 28rpx; }
+.menu-item:last-child { border-bottom: none; }
+.menu-arrow { font-size: 32rpx; color: var(--text-muted); }
+
+/* 弹窗样式 */
+.overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 300; display: none; }
+.overlay.show { display: block; }
+.mask { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); }
+.panel { position: absolute; bottom: 0; left: 0; right: 0; background: #fff; border-radius: 32rpx 32rpx 0 0; }
+.panel-header { display: flex; justify-content: space-between; align-items: center; padding: 32rpx; border-bottom: 1rpx solid #F1F5F9; }
+.panel-title { font-size: 34rpx; font-weight: 700; color: #1E293B; }
+.panel-close { font-size: 36rpx; color: #94A3B8; }
+.panel-body { padding: 28rpx 32rpx; }
+.panel-footer { display: flex; gap: 20rpx; padding: 24rpx 32rpx; padding-bottom: calc(24rpx + env(safe-area-inset-bottom)); border-top: 1rpx solid #F1F5F9; }
+.btn-cancel { flex: 1; height: 80rpx; background: #F1F5F9; border-radius: 40rpx; display: flex; align-items: center; justify-content: center; font-size: 28rpx; color: #64748B; border: none; }
+.btn-confirm { flex: 1; height: 80rpx; background: linear-gradient(135deg, #059669, #10B981); border-radius: 40rpx; display: flex; align-items: center; justify-content: center; font-size: 28rpx; color: #fff; border: none; }
+
+/* 银行卡绑定表单 */
+.form-group { margin-bottom: 24rpx; }
+.form-label { font-size: 26rpx; color: #64748B; display: block; margin-bottom: 8rpx; }
+.form-input { width: 100%; height: 80rpx; background: #F8FAFC; border-radius: 12rpx; padding: 0 20rpx; font-size: 28rpx; color: #1E293B; box-sizing: border-box; }

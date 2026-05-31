@@ -1,0 +1,66 @@
+<view class="page-container">
+  <view class="content-card">
+    <!-- 隐私政策 -->
+    <block wx:if="{{type === 'privacy'}}">
+      <text class="content-title">隐私政策</text>
+      <text class="content-date">更新日期：2025年1月1日</text>
+      <text class="content-date">生效日期：2025年1月1日</text>
+
+      <text class="section-title">一、信息收集</text>
+      <text class="section-text">心灵驿站（以下简称"我们"）非常重视用户的隐私和个人信息保护。在您使用我们的服务时，我们可能会收集和使用您的相关信息：</text>
+      <text class="section-text">1. 账号信息：当您注册时，我们会收集您的微信昵称、头像和手机号码，用于创建您的个人账户。</text>
+      <text class="section-text">2. 服务信息：在您预约心理咨询服务时，我们会记录您的预约时间、服务方式和个人偏好。</text>
+      <text class="section-text">3. 录音信息：经您明确授权后，心理咨询过程可能会被录音，录音仅用于服务质量监管和专业督导。</text>
+      <text class="section-text">4. 设备信息：我们会收集您的设备型号、操作系统版本等基本信息，用于优化服务体验。</text>
+
+      <text class="section-title">二、信息使用</text>
+      <text class="section-text">1. 我们使用收集的信息来提供、维护和改进我们的服务。</text>
+      <text class="section-text">2. 您的个人信息和咨询内容将被严格保密，不会向第三方披露。</text>
+      <text class="section-text">3. 录音资料仅限授权督导人员查看，且查看记录会被记载。</text>
+
+      <text class="section-title">三、信息存储与保护</text>
+      <text class="section-text">1. 您的个人信息存储在我们的安全服务器上，采用加密技术保护。</text>
+      <text class="section-text">2. 我们采取合理的安全措施保护您的信息免遭未经授权的访问、使用或泄露。</text>
+      <text class="section-text">3. 录音文件存储期限为服务完成后2年，过期将自动删除。</text>
+
+      <text class="section-title">四、您的权利</text>
+      <text class="section-text">1. 您可以随时查看、修改您的个人信息。</text>
+      <text class="section-text">2. 您可以随时撤回录音授权。</text>
+      <text class="section-text">3. 您可以申请删除您的账户信息和相关数据。</text>
+
+      <text class="section-title">五、联系我们</text>
+      <text class="section-text">如您对本隐私政策有任何疑问，请通过以下方式联系我们：</text>
+      <text class="section-text">邮箱：privacy@xinlizixun.com</text>
+    </block>
+
+    <!-- 用户服务协议 -->
+    <block wx:if="{{type === 'agreement'}}">
+      <text class="content-title">用户服务协议</text>
+      <text class="content-date">更新日期：2025年1月1日</text>
+
+      <text class="section-title">一、服务说明</text>
+      <text class="section-text">心灵驿站是一个专业心理咨询服务平台，为用户提供线上/线下心理咨询预约、心理课程学习和心理健康相关服务。</text>
+
+      <text class="section-title">二、用户义务</text>
+      <text class="section-text">1. 您应当提供真实、准确的个人信息。</text>
+      <text class="section-text">2. 您应当遵守预约时间，如需取消请提前24小时操作。</text>
+      <text class="section-text">3. 您不得利用平台从事任何违法违规活动。</text>
+
+      <text class="section-title">三、服务费用</text>
+      <text class="section-text">1. 心理咨询服务按次收费，具体费用以预约时显示的价格为准。</text>
+      <text class="section-text">2. 提前24小时以上取消预约可全额退款，24小时内取消退款50%。</text>
+
+      <text class="section-title">四、免责声明</text>
+      <text class="section-text">1. 本平台提供的心理咨询服务不构成医疗诊断或治疗。</text>
+      <text class="section-text">2. 如您有紧急心理危机，请立即拨打心理援助热线或前往医院就诊。</text>
+
+      <text class="section-title">五、争议解决</text>
+      <text class="section-text">本协议的解释、执行及争议解决均适用中华人民共和国法律。</text>
+    </block>
+  </view>
+
+  <view class="icp-footer">
+    <text>ICP备案号：{{icpNumber}}</text>
+  </view>
+  <view style="height:40rpx;"></view>
+</view>

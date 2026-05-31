@@ -1,0 +1,7 @@
+.page-container { padding: 24rpx; }
+.content-card { background: #fff; border-radius: var(--radius); padding: 32rpx; box-shadow: var(--shadow); }
+.content-title { font-size: 36rpx; font-weight: 700; color: var(--text); display: block; margin-bottom: 12rpx; }
+.content-date { font-size: 22rpx; color: var(--text-muted); display: block; margin-bottom: 4rpx; }
+.section-title { font-size: 28rpx; font-weight: 700; color: var(--text); display: block; margin-top: 32rpx; margin-bottom: 12rpx; padding-top: 16rpx; border-top: 1rpx solid var(--border-light); }
+.section-text { font-size: 26rpx; color: var(--text-secondary); line-height: 1.9; display: block; margin-bottom: 8rpx; }
+.icp-footer { text-align: center; padding: 32rpx; font-size: 22rpx; color: var(--text-muted); }

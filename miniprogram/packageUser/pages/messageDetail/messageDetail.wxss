@@ -1,0 +1,67 @@
+.page-container { min-height: 100vh; background: #F8FAFC; padding-bottom: 40rpx; }
+
+.loading-wrap { display: flex; justify-content: center; padding: 200rpx 0; }
+.loading-text { font-size: 28rpx; color: #94A3B8; }
+
+/* 消息头部 */
+.msg-header { background: #fff; padding: 32rpx; display: flex; align-items: center; gap: 20rpx; border-bottom: 1rpx solid #F1F5F9; }
+.header-icon-wrap { width: 80rpx; height: 80rpx; background: #EEF2FF; border-radius: 20rpx; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.header-icon { font-size: 40rpx; }
+.header-info { flex: 1; }
+.header-type { font-size: 30rpx; font-weight: 600; color: #1E293B; display: block; }
+.header-time { font-size: 24rpx; color: #94A3B8; margin-top: 4rpx; display: block; }
+
+/* 消息卡片 */
+.msg-card { background: #fff; margin: 16rpx; padding: 28rpx 32rpx; border-radius: 16rpx; }
+.msg-title { font-size: 32rpx; font-weight: 600; color: #1E293B; display: block; margin-bottom: 20rpx; }
+.msg-body { overflow: hidden; }
+.msg-body:not(.expanded) { max-height: 300rpx; }
+.msg-content { font-size: 28rpx; color: #475569; line-height: 1.8; display: block; }
+.msg-expand { text-align: center; padding: 16rpx 0; }
+.msg-expand text { font-size: 26rpx; color: #6366F1; }
+
+/* 关联信息 */
+.card-title { font-size: 26rpx; color: #64748B; margin-bottom: 16rpx; }
+.link-row { display: flex; align-items: center; padding: 20rpx 0; border-top: 1rpx solid #F1F5F9; }
+.link-icon { font-size: 32rpx; margin-right: 12rpx; }
+.link-text { font-size: 28rpx; color: #6366F1; flex: 1; }
+.link-arrow { font-size: 36rpx; color: #94A3B8; }
+.extra-text { font-size: 26rpx; color: #64748B; padding-top: 16rpx; border-top: 1rpx solid #F1F5F9; }
+
+/* 回复列表 */
+.reply-section { background: #fff; margin: 16rpx; padding: 28rpx 32rpx; border-radius: 16rpx; }
+.section-title { font-size: 26rpx; color: #64748B; margin-bottom: 16rpx; }
+.reply-list { display: flex; flex-direction: column; gap: 16rpx; }
+.reply-item { display: flex; }
+.reply-item.reply-other { justify-content: flex-start; }
+.reply-item.reply-self { justify-content: flex-end; }
+.reply-bubble { max-width: 80%; padding: 16rpx 24rpx; border-radius: 16rpx; }
+.reply-other .reply-bubble { background: #F1F5F9; border-top-left-radius: 4rpx; }
+.reply-self .reply-bubble { background: #EEF2FF; border-top-right-radius: 4rpx; }
+.reply-content { font-size: 28rpx; color: #1E293B; display: block; }
+.reply-time { font-size: 20rpx; color: #94A3B8; margin-top: 8rpx; display: block; }
+.reply-empty { text-align: center; padding: 40rpx 0; }
+.reply-empty text { font-size: 26rpx; color: #94A3B8; }
+
+/* 操作栏 */
+.msg-actions { background: #fff; margin: 16rpx; padding: 24rpx 0; border-radius: 16rpx; display: flex; justify-content: space-around; }
+.action-item { display: flex; flex-direction: column; align-items: center; gap: 8rpx; padding: 16rpx 32rpx; }
+.action-icon { font-size: 36rpx; }
+.action-text { font-size: 24rpx; color: #64748B; }
+
+/* 回复弹窗 */
+.reply-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 200; display: none; }
+.reply-overlay.show { display: block; }
+.reply-mask { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); }
+.reply-dialog { position: absolute; bottom: 0; left: 0; right: 0; background: #fff; border-radius: 32rpx 32rpx 0 0; padding: 32rpx; padding-bottom: calc(32rpx + env(safe-area-inset-bottom)); }
+.reply-dialog-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24rpx; }
+.reply-dialog-title { font-size: 32rpx; font-weight: 600; color: #1E293B; }
+.reply-dialog-close { font-size: 36rpx; color: #94A3B8; }
+.reply-textarea { width: 100%; height: 200rpx; background: #F8FAFC; border-radius: 16rpx; padding: 20rpx; font-size: 28rpx; box-sizing: border-box; }
+.reply-dialog-actions { display: flex; gap: 20rpx; margin-top: 24rpx; }
+.reply-cancel { flex: 1; height: 80rpx; background: #F1F5F9; border-radius: 40rpx; display: flex; align-items: center; justify-content: center; font-size: 28rpx; color: #64748B; border: none; }
+.reply-send { flex: 1; height: 80rpx; background: linear-gradient(135deg, #6366F1, #8B5CF6); border-radius: 40rpx; display: flex; align-items: center; justify-content: center; font-size: 28rpx; color: #fff; border: none; }
+
+.empty-state { display: flex; flex-direction: column; align-items: center; padding: 200rpx 0; }
+.empty-icon { font-size: 80rpx; margin-bottom: 24rpx; }
+.empty-text { font-size: 28rpx; color: #94A3B8; }

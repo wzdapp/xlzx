@@ -1,0 +1,113 @@
+<!--咨询师详情-->
+<view class="page-container">
+  <!-- 顶部大图 -->
+  <view class="detail-hero">
+    <image class="hero-bg" src="{{counselor.avatar || '/images/default-avatar.png'}}" mode="aspectFill"/>
+    <view class="hero-overlay"></view>
+    <view class="hero-info">
+      <image class="hero-avatar" src="{{counselor.avatar || '/images/default-avatar.png'}}" mode="aspectFill"/>
+      <text class="hero-name">{{counselor.name || '咨询师'}}</text>
+      <text class="hero-title">{{counselor.title || '资深心理咨询师'}}</text>
+      <view class="hero-stats">
+        <view class="hero-stat">
+          <text class="hero-stat-num">⭐ {{counselor.rating || '5.0'}}</text>
+          <text class="hero-stat-label">评分</text>
+        </view>
+        <view class="hero-stat">
+          <text class="hero-stat-num">{{counselor.serviceCount || 0}}</text>
+          <text class="hero-stat-label">咨询次数</text>
+        </view>
+        <view class="hero-stat">
+          <text class="hero-stat-num">{{counselor.experience || '5+'}}年</text>
+          <text class="hero-stat-label">从业经验</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Tab切换 -->
+  <view class="detail-tabs">
+    <view class="detail-tab {{activeTab === index ? 'active' : ''}}" wx:for="{{['简介','评价','资质']}}" wx:key="*this" data-index="{{index}}" bindtap="onTabTap">{{item}}</view>
+  </view>
+
+  <!-- 简介 -->
+  <view class="detail-body" wx:if="{{activeTab === 0}}">
+    <view class="info-card">
+      <text class="info-label">擅长领域</text>
+      <view class="tag-cloud">
+        <text class="tag tag-primary" wx:for="{{counselor.tags || []}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+    <view class="info-card">
+      <text class="info-label">个人简介</text>
+      <text class="info-text">{{counselor.bio || '资深心理咨询师，具有丰富的临床经验，擅长运用认知行为疗法、精神动力学等多种方法帮助来访者解决心理困扰。'}}</text>
+    </view>
+    <view class="info-card">
+      <text class="info-label">服务方式</text>
+      <view class="service-types">
+        <view class="service-type-item">
+          <text class="service-icon">📹</text>
+          <view>
+            <text class="service-name">线上视频咨询</text>
+            <text class="service-desc">通过视频通话进行咨询</text>
+          </view>
+          <text class="tag tag-success">可约</text>
+        </view>
+        <view class="service-type-item">
+          <text class="service-icon">🏢</text>
+          <view>
+            <text class="service-name">线下面询</text>
+            <text class="service-desc">在指定公共场所进行</text>
+          </view>
+          <text class="tag tag-success">可约</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评价 -->
+  <view class="detail-body" wx:if="{{activeTab === 1}}">
+    <view class="review-item" wx:for="{{reviews}}" wx:key="_id">
+      <view class="review-header">
+        <text class="review-user">{{item.userName || '匿名用户'}}</text>
+        <text class="review-rating">⭐ {{item.rating || 5}}</text>
+      </view>
+      <text class="review-content">{{item.content || '非常专业的咨询师，态度温和，让人感到安心。'}}</text>
+      <text class="review-time">{{item.createTime || '2024-01-01'}}</text>
+    </view>
+    <view class="empty-state" wx:if="{{reviews.length === 0}}">
+      <text class="empty-icon">💬</text>
+      <text class="empty-text">暂无评价</text>
+    </view>
+  </view>
+
+  <!-- 资质 -->
+  <view class="detail-body" wx:if="{{activeTab === 2}}">
+    <view class="info-card">
+      <text class="info-label">资质证书</text>
+      <view class="cert-list">
+        <view class="cert-item">
+          <text class="cert-icon">📜</text>
+          <view>
+            <text class="cert-name">国家二级心理咨询师</text>
+            <text class="cert-id">证书编号：{{counselor.certId || '待认证'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部购买栏 -->
+  <view class="bottom-bar">
+    <view class="package-selector">
+      <view class="package-option {{selectedPackage === index ? 'active' : ''}}" wx:for="{{packages}}" wx:key="type" data-index="{{index}}" bindtap="onPackageSelect">
+        <text class="package-label">{{item.label}}</text>
+        <text class="package-price">¥{{item.price}}</text>
+        <text class="package-desc text-xs text-muted">{{item.desc}}</text>
+      </view>
+    </view>
+    <view class="appointment-btn gradient-btn" bindtap="onAppointment">
+      <text>立即预约</text>
+    </view>
+  </view>
+</view>

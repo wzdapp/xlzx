@@ -1,0 +1,108 @@
+<view class="page-container">
+  <!-- 余额卡片 -->
+  <view class="balance-card">
+    <view class="balance-header">
+      <text class="balance-label">可提现余额</text>
+      <view class="bank-info" bindtap="onBindBank">
+        <text class="bank-label">{{bankInfo.bank}}</text>
+        <text class="bank-arrow">›</text>
+      </view>
+    </view>
+    <text class="balance-value">¥{{balance}}</text>
+    <view class="balance-meta">
+      <view class="meta-item">
+        <text class="meta-label">待结算</text>
+        <text class="meta-value">¥{{pendingBalance}}</text>
+      </view>
+      <view class="meta-divider"></view>
+      <view class="meta-item">
+        <text class="meta-label">累计收益</text>
+        <text class="meta-value">¥{{totalEarnings}}</text>
+      </view>
+    </view>
+    <view class="withdraw-btn {{balance > 0 ? '' : 'disabled'}}" bindtap="onWithdrawTap">
+      <text>立即提现</text>
+    </view>
+  </view>
+
+  <!-- 结算记录 -->
+  <view class="section">
+    <view class="section-header">结算记录</view>
+    <view class="tab-row">
+      <view class="tab-item {{activeTab === index ? 'active' : ''}}" wx:for="{{tabs}}" wx:key="*this" data-index="{{index}}" bindtap="onTabTap">
+        <text>{{item}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{filteredSettlements && filteredSettlements.length > 0}}" class="settle-list">
+      <view class="settle-item" wx:for="{{filteredSettlements}}" wx:key="_id" data-id="{{item._id}}" bindtap="onSettlementTap">
+        <view class="settle-left">
+          <text class="settle-title">{{item.type === 'withdraw' ? '提现' : '结算'}}</text>
+          <text class="settle-time">{{item.timeLabel}}</text>
+          <text class="settle-bank" wx:if="{{item.bankInfo}}">{{item.bankInfo.bank}} {{item.bankInfo.cardNo}}</text>
+        </view>
+        <view class="settle-right">
+          <text class="settle-amount">-¥{{item.amount}}</text>
+          <text class="settle-status" style="color: {{item.statusColor}}">{{item.statusLabel}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{!loading && (!filteredSettlements || filteredSettlements.length === 0)}}" class="empty-mini">
+      <text class="empty-text">暂无结算记录</text>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 提现弹窗 -->
+  <view class="overlay {{showWithdraw ? 'show' : ''}}" wx:if="{{showWithdraw}}">
+    <view class="mask" bindtap="onCloseWithdraw"></view>
+    <view class="panel">
+      <view class="panel-header">
+        <text class="panel-title">提现</text>
+        <text class="panel-close" bindtap="onCloseWithdraw">✕</text>
+      </view>
+
+      <view class="panel-body">
+        <text class="panel-label">可提现余额：¥{{balance}}</text>
+
+        <view class="amount-input-wrap">
+          <text class="amount-symbol">¥</text>
+          <input class="amount-input" type="digit" placeholder="请输入金额" value="{{withdrawAmount}}" bindinput="onAmountInput" focus />
+        </view>
+
+        <view class="amount-actions">
+          <view class="amount-tag" bindtap="onWithdrawAll">
+            <text>全部提现</text>
+          </view>
+          <view class="amount-hint">
+            <text>最低提现 ¥10.00</text>
+          </view>
+        </view>
+
+        <view class="bank-card">
+          <text class="bank-card-label">到账银行卡</text>
+          <view class="bank-card-info">
+            <text class="bank-card-bank">🏦 {{bankInfo.bank}}</text>
+            <text class="bank-card-no">{{bankInfo.cardNo}}</text>
+          </view>
+        </view>
+
+        <view class="arrive-hint">
+          <text>预计1-3个工作日到账</text>
+        </view>
+      </view>
+
+      <view class="panel-footer">
+        <button class="btn-cancel" bindtap="onCloseWithdraw">取消</button>
+        <button class="btn-confirm" bindtap="onConfirmWithdraw" loading="{{withdrawing}}" disabled="{{withdrawing}}">
+          确认提现
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

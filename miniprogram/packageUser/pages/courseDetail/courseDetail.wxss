@@ -1,0 +1,121 @@
+.page-container { min-height: 100vh; background: #F8FAFC; }
+
+.loading-wrap { display: flex; justify-content: center; padding: 200rpx 0; }
+.loading-text { font-size: 28rpx; color: #94A3B8; }
+
+/* 封面 */
+.cover-section { position: relative; width: 100%; height: 420rpx; overflow: hidden; }
+.cover-img { width: 100%; height: 100%; }
+.cover-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 60rpx 32rpx 24rpx; background: linear-gradient(transparent, rgba(0,0,0,0.6)); display: flex; justify-content: space-between; align-items: flex-end; }
+.cover-tag { background: #6366F1; color: #fff; font-size: 22rpx; padding: 4rpx 16rpx; border-radius: 8rpx; }
+.cover-info { display: flex; gap: 24rpx; }
+.cover-duration, .cover-students { color: rgba(255,255,255,0.9); font-size: 24rpx; }
+.back-btn { position: absolute; top: 60rpx; left: 24rpx; width: 64rpx; height: 64rpx; background: rgba(0,0,0,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.back-icon { color: #fff; font-size: 36rpx; }
+
+/* 基本信息 */
+.info-section { background: #fff; padding: 32rpx; }
+.course-title { font-size: 36rpx; font-weight: 700; color: #1E293B; line-height: 1.4; display: block; }
+.course-meta { display: flex; align-items: center; margin-top: 16rpx; gap: 12rpx; }
+.meta-rating { display: flex; align-items: center; gap: 4rpx; }
+.rating-star { font-size: 24rpx; }
+.rating-text { font-size: 26rpx; color: #F59E0B; font-weight: 600; }
+.meta-divider { color: #CBD5E1; font-size: 24rpx; }
+.meta-type, .meta-chapters { font-size: 24rpx; color: #64748B; }
+
+/* 讲师 */
+.teacher-section { background: #fff; margin-top: 16rpx; padding: 24rpx 32rpx; display: flex; align-items: center; gap: 20rpx; }
+.teacher-avatar { width: 80rpx; height: 80rpx; border-radius: 50%; background: #E2E8F0; flex-shrink: 0; }
+.teacher-info { flex: 1; }
+.teacher-name { font-size: 28rpx; font-weight: 600; color: #1E293B; display: block; }
+.teacher-title { font-size: 24rpx; color: #64748B; margin-top: 4rpx; display: block; }
+
+/* 课程介绍 */
+.desc-section { background: #fff; margin-top: 16rpx; padding: 28rpx 32rpx; }
+.section-title { font-size: 30rpx; font-weight: 600; color: #1E293B; display: flex; justify-content: space-between; align-items: center; }
+.desc-text { font-size: 28rpx; color: #475569; line-height: 1.8; margin-top: 16rpx; display: block; }
+.highlights { margin-top: 16rpx; }
+.highlight-item { display: flex; align-items: flex-start; gap: 8rpx; padding: 6rpx 0; font-size: 26rpx; color: #475569; }
+.highlight-dot { color: #6366F1; font-weight: bold; flex-shrink: 0; }
+
+/* 课程大纲 */
+.chapters-section { background: #fff; margin-top: 16rpx; padding: 28rpx 32rpx; }
+.expand-icon { font-size: 24rpx; color: #94A3B8; }
+.chapters-list { margin-top: 20rpx; }
+.chapter-item { display: flex; justify-content: space-between; align-items: center; padding: 20rpx 0; border-bottom: 1rpx solid #F1F5F9; }
+.chapter-item:last-child { border-bottom: none; }
+.chapter-left { display: flex; align-items: center; gap: 20rpx; flex: 1; }
+.chapter-index { font-size: 32rpx; font-weight: 700; color: #6366F1; min-width: 56rpx; }
+.chapter-info { flex: 1; }
+.chapter-title { font-size: 28rpx; color: #1E293B; display: block; }
+.chapter-duration { font-size: 22rpx; color: #94A3B8; margin-top: 4rpx; display: block; }
+.chapter-status { font-size: 24rpx; color: #94A3B8; padding: 6rpx 16rpx; background: #F1F5F9; border-radius: 8rpx; }
+.chapter-item.free .chapter-status { color: #10B981; background: #ECFDF5; }
+
+/* 评价 */
+.reviews-section { background: #fff; margin-top: 16rpx; padding: 28rpx 32rpx; }
+.section-more { font-size: 24rpx; color: #6366F1; font-weight: normal; }
+.review-item { padding: 24rpx 0; border-bottom: 1rpx solid #F1F5F9; }
+.review-item:last-child { border-bottom: none; }
+.review-header { display: flex; align-items: center; gap: 16rpx; }
+.review-avatar { width: 56rpx; height: 56rpx; border-radius: 50%; background: #E2E8F0; flex-shrink: 0; }
+.review-user { flex: 1; }
+.review-name { font-size: 26rpx; color: #1E293B; display: block; }
+.review-time { font-size: 22rpx; color: #94A3B8; display: block; }
+.review-stars { font-size: 24rpx; }
+.review-content { font-size: 26rpx; color: #475569; line-height: 1.6; margin-top: 12rpx; display: block; }
+
+/* 底部栏 */
+.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; padding: 16rpx 32rpx; padding-bottom: calc(16rpx + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.05); z-index: 100; }
+.bottom-left { display: flex; align-items: center; gap: 24rpx; }
+.bottom-favorite { display: flex; flex-direction: column; align-items: center; gap: 4rpx; }
+.bottom-favorite text:first-child { font-size: 36rpx; }
+.fav-text { font-size: 20rpx; color: #94A3B8; }
+.bottom-price { display: flex; align-items: baseline; gap: 4rpx; }
+.price-symbol { font-size: 28rpx; color: #EF4444; font-weight: 600; }
+.price-value { font-size: 44rpx; color: #EF4444; font-weight: 700; }
+.price-original { font-size: 24rpx; color: #94A3B8; text-decoration: line-through; }
+.bottom-buy { background: linear-gradient(135deg, #6366F1, #8B5CF6); padding: 18rpx 48rpx; border-radius: 40rpx; }
+.bottom-buy text { color: #fff; font-size: 30rpx; font-weight: 600; }
+
+/* 购买面板 */
+.buy-panel { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 200; display: none; }
+.buy-panel.show { display: block; }
+.buy-mask { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); }
+.buy-content { position: absolute; bottom: 0; left: 0; right: 0; background: #fff; border-radius: 32rpx 32rpx 0 0; padding: 32rpx; padding-bottom: calc(32rpx + env(safe-area-inset-bottom)); max-height: 80vh; overflow-y: auto; }
+.buy-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24rpx; }
+.buy-title { font-size: 32rpx; font-weight: 700; color: #1E293B; }
+.buy-close { font-size: 36rpx; color: #94A3B8; padding: 8rpx; }
+.buy-course-info { display: flex; gap: 20rpx; padding: 20rpx; background: #F8FAFC; border-radius: 16rpx; margin-bottom: 24rpx; }
+.buy-course-cover { width: 120rpx; height: 80rpx; border-radius: 12rpx; background: #E2E8F0; flex-shrink: 0; }
+.buy-course-text { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.buy-course-name { font-size: 28rpx; color: #1E293B; font-weight: 500; display: block; }
+.buy-course-type { font-size: 22rpx; color: #94A3B8; margin-top: 4rpx; }
+
+/* 套餐选择 */
+.package-section { margin-bottom: 24rpx; }
+.package-label { font-size: 26rpx; color: #64748B; margin-bottom: 16rpx; display: block; }
+.package-list { display: flex; flex-direction: column; gap: 12rpx; }
+.package-item { display: flex; align-items: center; padding: 20rpx 24rpx; border: 2rpx solid #E2E8F0; border-radius: 16rpx; position: relative; }
+.package-item.active { border-color: #6366F1; background: #F8FAFF; }
+.package-name { font-size: 28rpx; color: #1E293B; flex: 1; }
+.package-price-row { display: flex; align-items: baseline; gap: 8rpx; }
+.package-price { font-size: 30rpx; color: #EF4444; font-weight: 700; }
+.package-original { font-size: 24rpx; color: #94A3B8; text-decoration: line-through; }
+.package-check { width: 40rpx; height: 40rpx; background: #6366F1; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 24rpx; margin-left: 16rpx; }
+
+.buy-summary { display: flex; justify-content: space-between; align-items: center; padding: 20rpx 0; border-top: 1rpx solid #F1F5F9; margin-bottom: 24rpx; }
+.sum-label { font-size: 28rpx; color: #1E293B; }
+.sum-price { font-size: 40rpx; color: #EF4444; font-weight: 700; }
+
+.buy-actions { margin-bottom: 16rpx; }
+.buy-submit { width: 100%; height: 88rpx; background: linear-gradient(135deg, #6366F1, #8B5CF6); border-radius: 44rpx; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 32rpx; font-weight: 600; border: none; }
+.buy-submit[disabled] { opacity: 0.6; }
+
+.buy-safe { text-align: center; }
+.buy-safe text { font-size: 22rpx; color: #94A3B8; }
+
+/* 空状态 */
+.empty-state { display: flex; flex-direction: column; align-items: center; padding: 200rpx 0; }
+.empty-icon { font-size: 80rpx; margin-bottom: 24rpx; }
+.empty-text { font-size: 28rpx; color: #94A3B8; }

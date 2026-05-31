@@ -1,0 +1,19 @@
+<view class="page-container p-24">
+  <text class="section-title">设置可约时间段</text>
+  <text class="text-sm text-muted mt-8" style="display:block;">点击时间段切换可约状态</text>
+  <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="schedule-scroll mt-24">
+    <view class="schedule-table">
+      <view class="schedule-row schedule-header">
+        <view class="schedule-label"></view>
+        <text class="schedule-col" wx:for="{{weekDays}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view class="schedule-row" wx:for="{{timeSlots}}" wx:for-item="slot" wx:for-index="ti" wx:key="slot">
+        <text class="schedule-label">{{slot}}</text>
+        <view class="schedule-col {{schedule[di+'_'+ti] ? 'active' : ''}}" wx:for="{{weekDays}}" wx:for-index="di" wx:key="*this" data-day="{{di}}" data-time="{{ti}}" bindtap="onToggle">
+          <text>{{schedule[di+'_'+ti] ? '✓' : ''}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+  <view class="gradient-btn w-full mt-32" bindtap="onSave">保存排班</view>
+</view>

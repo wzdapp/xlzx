@@ -1,0 +1,5 @@
+{
+  "permissions": {
+    "openapi": ["cloudPay.unifiedOrder", "cloudPay.queryOrder", "cloudPay.refund"]
+  }
+}

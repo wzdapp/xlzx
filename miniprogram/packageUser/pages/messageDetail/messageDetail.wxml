@@ -1,0 +1,99 @@
+<view class="page-container">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <block wx:if="{{!loading && message}}">
+    <!-- 消息头部 -->
+    <view class="msg-header">
+      <view class="header-icon-wrap">
+        <text class="header-icon">{{message.typeIcon}}</text>
+      </view>
+      <view class="header-info">
+        <text class="header-type">{{message.typeLabel}}</text>
+        <text class="header-time">{{message.timeLabel}}</text>
+      </view>
+    </view>
+
+    <!-- 消息标题 -->
+    <view class="msg-card">
+      <text class="msg-title">{{message.title || '消息通知'}}</text>
+      <view class="msg-body {{message.isExpanded ? 'expanded' : ''}}">
+        <text class="msg-content">{{message.content || message.body || '暂无详细内容'}}</text>
+      </view>
+      <view wx:if="{{(message.content || message.body) && (message.content.length || 0) > 200}}" class="msg-expand" bindtap="onToggleContent">
+        <text>{{message.isExpanded ? '收起' : '展开全文'}}</text>
+      </view>
+    </view>
+
+    <!-- 关联信息 -->
+    <view class="msg-card" wx:if="{{message.orderId || message.extra}}">
+      <view class="card-title">关联信息</view>
+      <view wx:if="{{message.orderId}}" class="link-row" bindtap="onGoToOrder">
+        <text class="link-icon">📋</text>
+        <text class="link-text">查看关联订单</text>
+        <text class="link-arrow">›</text>
+      </view>
+      <view wx:if="{{message.extra}}" class="extra-text">
+        <text>{{message.extra}}</text>
+      </view>
+    </view>
+
+    <!-- 回复列表（会话消息） -->
+    <view class="reply-section" wx:if="{{message.type === 'chat' || replyList.length > 0}}">
+      <view class="section-title">对话记录</view>
+      <view class="reply-list">
+        <view class="reply-item {{item.replyTo === messageId ? 'reply-self' : 'reply-other'}}" wx:for="{{replyList}}" wx:key="_id">
+          <view class="reply-bubble">
+            <text class="reply-content">{{item.content || item.title || ''}}</text>
+            <text class="reply-time">{{item.timeLabel}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空对话 -->
+      <view wx:if="{{replyList.length === 0}}" class="reply-empty">
+        <text>暂无对话记录，发送消息开始沟通</text>
+      </view>
+    </view>
+
+    <!-- 底部操作栏 -->
+    <view class="msg-actions">
+      <view class="action-item" bindtap="onShowReplyInput">
+        <text class="action-icon">💬</text>
+        <text class="action-text">回复</text>
+      </view>
+      <view class="action-item" bindtap="onContactService">
+        <text class="action-icon">📞</text>
+        <text class="action-text">联系客服</text>
+      </view>
+      <view class="action-item" bindtap="onDelete">
+        <text class="action-icon">🗑</text>
+        <text class="action-text">删除</text>
+      </view>
+    </view>
+
+    <!-- 回复输入弹窗 -->
+    <view class="reply-overlay {{showReplyInput ? 'show' : ''}}" wx:if="{{showReplyInput}}">
+      <view class="reply-mask" bindtap="onShowReplyInput"></view>
+      <view class="reply-dialog">
+        <view class="reply-dialog-header">
+          <text class="reply-dialog-title">回复消息</text>
+          <text class="reply-dialog-close" bindtap="onShowReplyInput">✕</text>
+        </view>
+        <textarea class="reply-textarea" placeholder="请输入回复内容..." value="{{replyContent}}" bindinput="onReplyInput" maxlength="500" auto-focus />
+        <view class="reply-dialog-actions">
+          <button class="reply-cancel" bindtap="onShowReplyInput">取消</button>
+          <button class="reply-send" bindtap="onSendReply">发送</button>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 空状态 -->
+  <view wx:if="{{!loading && !message}}" class="empty-state">
+    <text class="empty-icon">📭</text>
+    <text class="empty-text">消息不存在</text>
+  </view>
+</view>

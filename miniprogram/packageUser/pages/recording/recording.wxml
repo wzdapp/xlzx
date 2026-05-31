@@ -1,0 +1,62 @@
+<view class="page-container">
+  <!-- 统计卡 -->
+  <view class="stats-row">
+    <view class="stat-card total">
+      <text class="stat-value">{{stats.total}}</text>
+      <text class="stat-label">总记录</text>
+    </view>
+    <view class="stat-card agreed">
+      <text class="stat-value">{{stats.agreed}}</text>
+      <text class="stat-label">已授权</text>
+    </view>
+    <view class="stat-card disagreed">
+      <text class="stat-value">{{stats.disagreed}}</text>
+      <text class="stat-label">未授权</text>
+    </view>
+  </view>
+
+  <!-- 分类Tab -->
+  <view class="tab-row">
+    <view class="tab-item {{activeTab === index ? 'active' : ''}}" wx:for="{{tabs}}" wx:key="*this" data-index="{{index}}" bindtap="onTabTap">
+      <text>{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 记录列表 -->
+  <view wx:if="{{!loading && filteredRecords && filteredRecords.length > 0}}" class="record-list">
+    <view class="record-item" wx:for="{{filteredRecords}}" wx:key="_id" data-id="{{item._id}}" bindtap="onViewDetail">
+      <view class="record-status" style="background: {{item.statusColor}}10;">
+        <text style="color: {{item.statusColor}}; font-size: 32rpx;">{{item.statusIcon}}</text>
+      </view>
+      <view class="record-info">
+        <view class="record-top">
+          <text class="record-counselor">{{item.counselorName || '咨询师'}}</text>
+          <text class="record-status-text" style="color: {{item.statusColor}}">{{item.statusLabel}}</text>
+        </view>
+        <view class="record-meta">
+          <text class="record-date">📅 {{item.date || '未知日期'}}</text>
+          <text class="record-type">{{item.serviceLabel}}</text>
+        </view>
+        <text class="record-time">授权时间：{{item.timeLabel}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{!loading && (!filteredRecords || filteredRecords.length === 0)}}" class="empty-state">
+    <text class="empty-icon">🎙️</text>
+    <text class="empty-text">暂无录音授权记录</text>
+    <text class="empty-sub">预约咨询时将进行录音授权确认</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 底部说明 -->
+  <view class="notice-bar" wx:if="{{!loading}}">
+    <text class="notice-icon">ℹ️</text>
+    <text class="notice-text">录音仅用于咨询质量监督与复盘，严格保密存储。您有权随时查看和撤回授权。</text>
+  </view>
+</view>

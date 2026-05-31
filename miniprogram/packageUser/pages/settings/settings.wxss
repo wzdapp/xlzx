@@ -1,0 +1,6 @@
+@import '../../profile/profile.wxss';
+.menu-list { background: #fff; border-radius: var(--radius); margin: 0 24rpx; overflow: hidden; box-shadow: var(--shadow-sm); }
+.menu-item { display: flex; justify-content: space-between; align-items: center; padding: 28rpx 24rpx; border-bottom: 1rpx solid var(--border-light); }
+.menu-item:last-child { border-bottom: none; }
+.menu-label { font-size: 28rpx; color: var(--text); }
+.menu-arrow { font-size: 32rpx; color: var(--text-muted); }

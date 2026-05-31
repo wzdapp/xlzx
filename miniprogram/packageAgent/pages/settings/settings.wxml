@@ -1,0 +1,44 @@
+<view class="page-container p-24">
+  <view class="agent-info-card">
+    <text class="section-title mb-16">代理信息</text>
+    <view class="info-row"><text class="text-secondary">代理级别</text><text class="font-semibold">{{level}}</text></view>
+    <view class="info-row"><text class="text-secondary">代理区域</text><text class="font-semibold">{{region}}</text></view>
+    <view class="info-row"><text class="text-secondary">分成比例</text><text class="font-semibold text-success">{{rate}}</text></view>
+    <view class="info-row"><text class="text-secondary">代理费用</text><text class="font-semibold">{{fee}}</text></view>
+  </view>
+  <view class="menu-list mt-24">
+    <view class="menu-item" data-action="代理协议" bindtap="onMenuTap"><text class="menu-label">代理协议</text><text class="menu-arrow">›</text></view>
+    <view class="menu-item" data-action="银行卡管理" bindtap="onMenuTap"><text class="menu-label">银行卡管理</text><text class="menu-arrow">›</text></view>
+    <view class="menu-item" data-action="联系平台" bindtap="onMenuTap"><text class="menu-label">联系平台</text><text class="menu-arrow">›</text></view>
+    <view class="menu-item" data-action="通知设置" bindtap="onMenuTap"><text class="menu-label">通知设置</text><text class="menu-arrow">›</text></view>
+  </view>
+
+  <!-- 银行卡绑定弹窗 -->
+  <view class="overlay {{showBankBind ? 'show' : ''}}" wx:if="{{showBankBind}}">
+    <view class="mask" bindtap="onCloseBankBind"></view>
+    <view class="panel">
+      <view class="panel-header">
+        <text class="panel-title">绑定银行卡</text>
+        <text class="panel-close" bindtap="onCloseBankBind">✕</text>
+      </view>
+      <view class="panel-body">
+        <view class="form-group">
+          <text class="form-label">开户银行</text>
+          <input class="form-input" placeholder="如：中国工商银行" value="{{bankFormName}}" bindinput="onBankNameInput" />
+        </view>
+        <view class="form-group">
+          <text class="form-label">银行卡号</text>
+          <input class="form-input" type="number" placeholder="请输入16-19位银行卡号" value="{{bankFormCard}}" bindinput="onBankCardInput" maxlength="19" />
+        </view>
+        <view class="form-group">
+          <text class="form-label">持卡人姓名</text>
+          <input class="form-input" placeholder="请输入持卡人姓名" value="{{bankFormHolder}}" bindinput="onBankHolderInput" />
+        </view>
+      </view>
+      <view class="panel-footer">
+        <button class="btn-cancel" bindtap="onCloseBankBind">取消</button>
+        <button class="btn-confirm" bindtap="onConfirmBankBind">确认绑定</button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,93 @@
+<wxs module="f">
+  var includes = function(arr, val) {
+    if (!arr || !arr.length) return false;
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i] === val) return true;
+    }
+    return false;
+  };
+  var len = function(str) {
+    if (!str) return 0;
+    return str.length;
+  };
+  module.exports = { includes: includes, len: len };
+</wxs>
+<view class="page-container">
+  <view class="form-section">
+    <view class="section-label">基本信息</view>
+
+    <view class="form-item">
+      <text class="form-label">姓名 *</text>
+      <input class="form-input" value="{{name}}" placeholder="请输入真实姓名" bindinput="onNameInput" maxlength="20"/>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">职称 *</text>
+      <input class="form-input" value="{{title}}" placeholder="如：国家二级心理咨询师" bindinput="onTitleInput" maxlength="30"/>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">性别</text>
+      <picker mode="selector" range="{{genders}}" value="{{genderIndex}}" bindchange="onGenderChange">
+        <view class="form-picker">{{genders[genderIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">手机号</text>
+      <input class="form-input" type="number" value="{{phone}}" placeholder="请输入联系电话" bindinput="onPhoneInput" maxlength="11"/>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">邮箱</text>
+      <input class="form-input" type="text" value="{{email}}" placeholder="请输入邮箱" bindinput="onEmailInput"/>
+    </view>
+  </view>
+
+  <view class="form-section">
+    <view class="section-label">服务设置</view>
+
+    <view class="form-item">
+      <text class="form-label">咨询价格（元/次）*</text>
+      <input class="form-input" type="digit" value="{{price}}" placeholder="请输入咨询价格" bindinput="onPriceInput"/>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">服务方式</text>
+      <view class="tag-row">
+        <view class="tag-item {{f.includes(serviceTypes, '线上视频') ? 'active' : ''}}" data-type="线上视频" bindtap="onServiceTypeToggle">
+          <text>📹 线上视频</text>
+        </view>
+        <view class="tag-item {{f.includes(serviceTypes, '线下面询') ? 'active' : ''}}" data-type="线下面询" bindtap="onServiceTypeToggle">
+          <text>🏢 线下面询</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">擅长领域标签</text>
+      <view class="tag-row">
+        <view class="tag-item active" wx:for="{{tags}}" wx:key="*this" data-index="{{index}}" bindtap="onRemoveTag">
+          <text>{{item}} ✕</text>
+        </view>
+      </view>
+      <view class="tag-input-row">
+        <input class="form-input tag-input" value="{{tagInput}}" placeholder="输入标签后点添加" bindinput="onTagInput" maxlength="10" confirm-type="done" bindconfirm="onAddTag"/>
+        <view class="tag-add-btn" bindtap="onAddTag">添加</view>
+      </view>
+      <text class="form-hint">点击已有标签可删除</text>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">个人简介 *</text>
+      <textarea class="form-textarea" value="{{bio}}" placeholder="请输入个人简介（教育背景、专业经历、咨询方向等）" bindinput="onBioInput" maxlength="500" auto-height/>
+      <text class="form-count">{{f.len(bio)}}/500</text>
+    </view>
+  </view>
+
+  <view class="save-section">
+    <button class="save-btn" bindtap="onSave" loading="{{saving}}">保存资料</button>
+  </view>
+
+  <view style="height:60rpx;"></view>
+</view>

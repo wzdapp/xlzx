@@ -1,0 +1,117 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/tabBar/home/home",
+    "pages/tabBar/counselor/counselor",
+    "pages/tabBar/courses/courses",
+    "pages/tabBar/mine/mine"
+  ],
+  "subpackages": [
+    {
+      "root": "packageCounselor",
+      "name": "counselor",
+      "pages": [
+        "pages/detail/detail",
+        "pages/appointment/appointment",
+        "pages/schedule/schedule"
+      ]
+    },
+    {
+      "root": "packageUser",
+      "name": "user",
+      "pages": [
+        "pages/orders/orders",
+        "pages/orderDetail/orderDetail",
+        "pages/courseDetail/courseDetail",
+        "pages/videoPlayer/videoPlayer",
+        "pages/profile/profile",
+        "pages/settings/settings",
+        "pages/recording/recording",
+        "pages/privacy/privacy",
+        "pages/messages/messages",
+        "pages/messageDetail/messageDetail",
+        "pages/feedback/feedback",
+        "pages/favorites/favorites",
+        "pages/chat/chat"
+      ]
+    },
+    {
+      "root": "packageCounselorPortal",
+      "name": "counselorPortal",
+      "pages": [
+        "pages/dashboard/dashboard",
+        "pages/orderManage/orderManage",
+        "pages/earnings/earnings",
+        "pages/profile/profile",
+        "pages/profileEdit/profileEdit",
+        "pages/schedule/schedule",
+        "pages/review/review",
+        "pages/chat/chat",
+        "pages/settlement/settlement"
+      ]
+    },
+    {
+      "root": "packageAgent",
+      "name": "agent",
+      "pages": [
+        "pages/dashboard/dashboard",
+        "pages/earnings/earnings",
+        "pages/team/team",
+        "pages/settings/settings",
+        "pages/settlement/settlement"
+      ]
+    }
+  ],
+  "preloadRule": {
+    "pages/tabBar/counselor/counselor": {
+      "network": "wifi",
+      "packages": ["counselor"]
+    },
+    "pages/tabBar/mine/mine": {
+      "network": "wifi",
+      "packages": ["user", "counselorPortal", "agent"]
+    }
+  },
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "心灵驿站",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#94A3B8",
+    "selectedColor": "#6366F1",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/tabBar/home/home",
+        "text": "首页",
+        "iconPath": "images/tabbar/home.png",
+        "selectedIconPath": "images/tabbar/home_active.png"
+      },
+      {
+        "pagePath": "pages/tabBar/counselor/counselor",
+        "text": "咨询师",
+        "iconPath": "images/tabbar/counselor.png",
+        "selectedIconPath": "images/tabbar/counselor_active.png"
+      },
+      {
+        "pagePath": "pages/tabBar/courses/courses",
+        "text": "课程",
+        "iconPath": "images/tabbar/courses.png",
+        "selectedIconPath": "images/tabbar/courses_active.png"
+      },
+      {
+        "pagePath": "pages/tabBar/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tabbar/mine.png",
+        "selectedIconPath": "images/tabbar/mine_active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "__usePrivacyCheck__": true,
+  "requiredPrivateInfos": ["getLocation"]
+}

@@ -1,0 +1,31 @@
+<view class="page-container">
+  <view class="tab-header">
+    <view class="tab-item {{activeTab === index ? 'active' : ''}}" wx:for="{{tabs}}" wx:key="*this" data-index="{{index}}" bindtap="onTabTap">{{item}}</view>
+  </view>
+  <view class="order-list">
+    <view class="order-card animate-fadeIn" wx:for="{{orders}}" wx:key="_id" style="animation-delay:{{index*0.04}}s;">
+      <view class="order-header" data-id="{{item._id}}" bindtap="onOrderTap">
+        <text class="order-counselor">👨‍⚕️ {{item.counselorName || '咨询师'}}</text>
+        <text class="order-status" style="color:{{item.status==='paid' || item.status==='confirmed' ? '#10B981' : item.status==='cancelled' || item.status==='refunding' || item.status==='refunded' ? '#EF4444' : '#F59E0B'}}">{{item.statusLabel}}</text>
+      </view>
+      <view class="order-body" data-id="{{item._id}}" bindtap="onOrderTap">
+        <text>📅 {{item.date}} {{item.time}}</text>
+        <text>📍 {{item.serviceLabel || '线上视频'}}</text>
+      </view>
+      <view class="order-footer">
+        <text class="order-price">¥{{item.price}}</text>
+        <view class="order-actions">
+          <!-- 待支付：继续支付 -->
+          <text class="order-action primary-btn" wx:if="{{item.status==='unpaid'}}" catchtap="onPayOrder" data-id="{{item._id}}">继续支付</text>
+          <!-- 已支付：取消预约 -->
+          <text class="order-action outline-btn" wx:if="{{item.status==='paid'}}" catchtap="onCancelOrder" data-id="{{item._id}}">取消预约</text>
+          <!-- 待支付也可取消 -->
+          <text class="order-action cancel-btn" wx:if="{{item.status==='unpaid'}}" catchtap="onCancelOrder" data-id="{{item._id}}">取消订单</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty-state" wx:if="{{orders.length===0&&!loading}}">
+      <text class="empty-icon">📋</text><text class="empty-text">暂无预约记录</text>
+    </view>
+  </view>
+</view>

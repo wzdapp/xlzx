@@ -1,0 +1,277 @@
+<!--个人中心-->
+<view class="page-container">
+  <!-- 顶部渐变区域 -->
+  <view class="profile-header">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <!-- 角色切换入口 -->
+      <view class="role-switch-entry" bindtap="onRoleSwitcherToggle">
+        <text class="role-icon">{{userRole === 'user' ? '👤' : userRole === 'counselor' ? '👨‍⚕️' : '💼'}}</text>
+        <text class="role-label">{{roleLabel}}</text>
+        <text class="role-arrow">▾</text>
+      </view>
+
+      <!-- 用户信息：已登录 -->
+      <view class="user-info-section" wx:if="{{isLoggedIn && userInfo.nickName}}">
+        <image class="user-avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill" bindtap="onProfileTap"/>
+        <view class="user-text">
+          <text class="user-name">{{userInfo.nickName}}</text>
+          <text class="user-phone" wx:if="{{userInfo.phone}}">📱 {{userInfo.phone}}</text>
+          <text class="user-phone phone-unbind" wx:elif="{{isLoggedIn}}" bindtap="onProfileTap">📱 未绑定手机号</text>
+          <text class="user-id">ID: {{userInfo._openid ? '****' + userInfo._openid.slice(-6) : '---'}}</text>
+        </view>
+      </view>
+
+      <!-- 用户信息：未登录 -->
+      <view class="user-info-section" wx:elif="{{!isLoggedIn || !userInfo.nickName}}">
+        <image class="user-avatar placeholder-avatar" src="/images/default-avatar.png" mode="aspectFill" bindtap="onProfileTap"/>
+        <view class="user-text">
+          <text class="user-name login-hint" bindtap="onProfileTap">点击完善资料</text>
+          <text class="user-id">登录后享受更多服务</text>
+        </view>
+      </view>
+
+      <!-- 统计数据（用户端） -->
+      <view class="stats-row" wx:if="{{userRole === 'user'}}">
+        <view class="stat-item" bindtap="onStatTap" data-type="appointment">
+          <text class="stat-num">{{stats.appointment}}</text>
+          <text class="stat-label">预约</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item" bindtap="onStatTap" data-type="course">
+          <text class="stat-num">{{stats.course}}</text>
+          <text class="stat-label">课程</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item" bindtap="onStatTap" data-type="favorite">
+          <text class="stat-num">{{stats.favorite}}</text>
+          <text class="stat-label">关注</text>
+        </view>
+      </view>
+
+      <!-- 统计数据（咨询师端） -->
+      <view class="stats-row" wx:if="{{userRole === 'counselor'}}">
+        <view class="stat-item">
+          <text class="stat-num">{{stats.appointment}}</text>
+          <text class="stat-label">待处理</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-num">¥{{stats.course}}</text>
+          <text class="stat-label">本月收益</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-num">{{stats.favorite || 0}}</text>
+          <text class="stat-label">好评率</text>
+        </view>
+      </view>
+
+      <!-- 统计数据（代理端） -->
+      <view class="stats-row" wx:if="{{userRole === 'agent'}}">
+        <view class="stat-item">
+          <text class="stat-num">{{stats.appointment}}</text>
+          <text class="stat-label">团队成员</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-num">¥{{stats.course}}</text>
+          <text class="stat-label">总收益</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-num">{{stats.favorite || 0}}</text>
+          <text class="stat-label">本月新增</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 咨询师端快捷入口 ========== -->
+  <view class="role-quick-actions" wx:if="{{userRole === 'counselor'}}">
+    <view class="role-banner" bindtap="onRoleBannerTap" data-role="counselor">
+      <text class="role-banner-icon">👨‍⚕️</text>
+      <view class="role-banner-info">
+        <text class="role-banner-title">咨询师工作台</text>
+        <text class="role-banner-desc">管理预约、查看收益、设置排班</text>
+      </view>
+      <text class="role-banner-arrow">→</text>
+    </view>
+    <view class="quick-grid">
+      <view class="quick-grid-item" wx:for="{{counselorMenus}}" wx:key="title" data-url="{{item.url}}" bindtap="onMenuTap">
+        <view class="quick-icon-wrap"><text class="quick-icon">{{item.icon}}</text></view>
+        <text class="quick-label">{{item.title}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 代理端快捷入口 ========== -->
+  <view class="role-quick-actions" wx:if="{{userRole === 'agent'}}">
+    <view class="role-banner agent-banner" bindtap="onRoleBannerTap" data-role="agent">
+      <text class="role-banner-icon">💼</text>
+      <view class="role-banner-info">
+        <text class="role-banner-title">代理管理后台</text>
+        <text class="role-banner-desc">数据看板、收益管理、团队管理</text>
+      </view>
+      <text class="role-banner-arrow">→</text>
+    </view>
+    <view class="quick-grid">
+      <view class="quick-grid-item" wx:for="{{agentMenus}}" wx:key="title" data-url="{{item.url}}" bindtap="onMenuTap">
+        <view class="quick-icon-wrap"><text class="quick-icon">{{item.icon}}</text></view>
+        <text class="quick-label">{{item.title}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 用户端菜单 ========== -->
+  <view class="menu-section" wx:if="{{userRole === 'user'}}">
+    <view class="section-label">常用功能</view>
+    <view class="menu-list">
+      <view class="menu-item" wx:for="{{userMenus}}" wx:key="title" data-url="{{item.url}}" bindtap="onMenuTap">
+        <text class="menu-icon">{{item.icon}}</text>
+        <text class="menu-title">{{item.title}}</text>
+        <view class="menu-badge" wx:if="{{item.unreadCount > 0}}"><text>{{item.unreadCount > 99 ? '99+' : item.unreadCount}}</text></view>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 咨询师端独立菜单 -->
+  <view class="menu-section" wx:if="{{userRole === 'counselor'}}">
+    <view class="section-label">咨询师工具</view>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="onMenuTap" data-url="/packageCounselorPortal/pages/profile/profile">
+        <text class="menu-icon">👤</text>
+        <text class="menu-title">个人主页</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="onMenuTap" data-url="/packageCounselorPortal/pages/profileEdit/profileEdit">
+        <text class="menu-icon">✏️</text>
+        <text class="menu-title">编辑资料</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 代理端独立菜单 -->
+  <view class="menu-section" wx:if="{{userRole === 'agent'}}">
+    <view class="section-label">代理工具</view>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="onMenuTap" data-url="/packageAgent/pages/dashboard/dashboard">
+        <text class="menu-icon">📈</text>
+        <text class="menu-title">数据看板</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="onMenuTap" data-url="/packageAgent/pages/team/team">
+        <text class="menu-icon">👥</text>
+        <text class="menu-title">团队管理</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部通用菜单 -->
+  <view class="menu-section">
+    <view class="section-label">其他</view>
+    <view class="menu-list">
+      <view class="menu-item" wx:for="{{bottomMenus}}" wx:key="title" data-url="{{item.url}}" bindtap="onMenuTap">
+        <text class="menu-icon">{{item.icon}}</text>
+        <text class="menu-title">{{item.title}}</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" wx:if="{{isLoggedIn && userInfo.nickName}}" bindtap="onLogout">
+        <text class="menu-icon">🚪</text>
+        <text class="menu-title" style="color:#EF4444;">退出登录</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="app-version">
+    <text>心灵驿站 v1.0.0</text>
+    <text class="icp-text">{{icpNumber}}</text>
+  </view>
+
+  <view style="height:40rpx;"></view>
+</view>
+
+<!-- 隐私协议弹窗 -->
+<privacy-popup show="{{showPrivacyPopup}}" bind:agree="onPrivacyAgree" bind:disagree="onPrivacyDisagree"/>
+
+<!-- 资料编辑弹窗 -->
+<view class="profile-mask {{showProfileEdit ? 'show' : ''}}" bindtap="onProfileEditClose"></view>
+<view class="profile-modal {{showProfileEdit ? 'show' : ''}}">
+  <view class="profile-modal-header">
+    <text class="profile-modal-title">完善资料</text>
+    <text class="profile-modal-close" bindtap="onProfileEditClose">✕</text>
+  </view>
+
+  <view class="profile-modal-body">
+    <!-- 头像：button open-type="chooseAvatar" -->
+    <view class="profile-avatar-section">
+      <button class="avatar-picker-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image class="profile-preview-avatar" src="{{tempAvatarUrl || userInfo.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"/>
+        <text class="avatar-picker-tip">点击更换头像</text>
+      </button>
+    </view>
+
+    <!-- 昵称：input type="nickname" -->
+    <view class="profile-nickname-section">
+      <text class="form-label">昵称</text>
+      <input
+        class="nickname-input"
+        type="nickname"
+        placeholder="请输入昵称"
+        value="{{editNickName}}"
+        bindinput="onNicknameInput"
+        maxlength="20"
+      />
+    </view>
+
+    <!-- 手机号：button open-type="getPhoneNumber" -->
+    <view class="profile-phone-section">
+      <text class="form-label">手机号</text>
+      <button
+        class="phone-btn"
+        open-type="getPhoneNumber"
+        bindgetphonenumber="onGetPhoneNumber"
+        wx:if="{{!userInfo.phone}}"
+      >
+        📱 获取手机号
+      </button>
+      <view class="phone-bound" wx:else>
+        <text class="phone-bound-icon">✅</text>
+        <text class="phone-bound-text">{{userInfo.phone}}</text>
+        <text class="phone-bound-desc">已绑定</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="profile-modal-footer">
+    <view class="modal-btn outline-btn" bindtap="onProfileEditClose">取消</view>
+    <view class="modal-btn gradient-btn" bindtap="onSaveProfile">保存</view>
+  </view>
+</view>
+
+<!-- 角色切换弹窗 -->
+<view class="role-switcher-mask {{showRoleSwitcher ? 'show' : ''}}" bindtap="onRoleSwitcherToggle"></view>
+<view class="role-switcher {{showRoleSwitcher ? 'show' : ''}}">
+  <view class="switcher-header">
+    <text class="switcher-title">切换身份</text>
+    <text class="switcher-close" bindtap="onRoleSwitcherToggle">✕</text>
+  </view>
+  <view class="switcher-list">
+    <view class="switcher-item {{userRole === item.key ? 'active' : ''}}" wx:for="{{roles}}" wx:key="key" data-role="{{item.key}}" bindtap="onRoleSelect">
+      <view class="switcher-item-left">
+        <text class="switcher-item-icon">{{item.icon}}</text>
+        <view>
+          <text class="switcher-item-label">{{item.label}}</text>
+          <text class="switcher-item-desc">{{item.desc}}</text>
+        </view>
+      </view>
+      <view class="switcher-check" wx:if="{{userRole === item.key}}">
+        <text>✓</text>
+      </view>
+    </view>
+  </view>
+</view>

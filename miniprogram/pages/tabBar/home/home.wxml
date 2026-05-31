@@ -1,0 +1,222 @@
+<!--首页-->
+<wxs module="f" src="../../../utils/filter.wxs"></wxs>
+<view class="page-container">
+  <!-- 自定义导航栏 -->
+  <view class="nav-bar status-safe">
+    <view class="nav-content">
+      <view class="city-selector" bindtap="onCityTap">
+        <text class="city-name">{{city.name}}</text>
+        <text class="city-arrow">▾</text>
+      </view>
+      <view class="search-bar">
+        <text class="search-icon">🔍</text>
+        <input class="search-input" placeholder="搜索咨询师、课程..." value="{{searchKeyword}}" bindinput="onSearchInput" confirm-type="search" bindconfirm="onSearchConfirm"/>
+      </view>
+    </view>
+  </view>
+
+  <!-- 城市选择弹窗 -->
+  <view class="modal-mask {{showCityPicker ? 'show' : ''}}" bindtap="onCloseCityPicker"></view>
+  <view class="modal-center {{showCityPicker ? 'show' : ''}}">
+    <view class="picker-title">选择城市</view>
+    <view class="picker-list">
+      <view class="picker-item {{city.id === item.id ? 'active' : ''}}" wx:for="{{cityList}}" wx:key="id" data-city="{{item}}" bindtap="onCitySelect">
+        <text>{{item.name}}</text>
+        <text class="check-mark" wx:if="{{city.id === item.id}}">✓</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 网络错误提示 -->
+  <view class="toast-inline toast-warning m-24 rounded" wx:if="{{hasError}}">
+    <text>⚠️</text>
+    <text class="flex-1">网络连接异常，请检查网络</text>
+    <text class="error-retry" bindtap="onRetry">重试</text>
+  </view>
+
+  <scroll-view scroll-y enhanced show-scrollbar="{{false}}" class="main-scroll" refresher-enabled refresher-triggered="{{refreshing}}" bindrefresherrefresh="onPullDownRefresh" refresher-background="#F8FAFC">
+
+    <!-- ===== 骨架屏 ===== -->
+    <block wx:if="{{loading}}">
+      <view class="mx-24 mt-16">
+        <view class="skeleton skeleton-image" style="height:300rpx;border-radius:24rpx;"></view>
+        <view class="flex gap-16 mt-24 px-8">
+          <view class="flex-1 flex-col items-center gap-8">
+            <view class="skeleton" style="width:88rpx;height:88rpx;border-radius:16rpx;"></view>
+            <view class="skeleton skeleton-text" style="width:80rpx;"></view>
+          </view>
+          <view class="flex-1 flex-col items-center gap-8">
+            <view class="skeleton" style="width:88rpx;height:88rpx;border-radius:16rpx;"></view>
+            <view class="skeleton skeleton-text" style="width:80rpx;"></view>
+          </view>
+          <view class="flex-1 flex-col items-center gap-8">
+            <view class="skeleton" style="width:88rpx;height:88rpx;border-radius:16rpx;"></view>
+            <view class="skeleton skeleton-text" style="width:80rpx;"></view>
+          </view>
+          <view class="flex-1 flex-col items-center gap-8">
+            <view class="skeleton" style="width:88rpx;height:88rpx;border-radius:16rpx;"></view>
+            <view class="skeleton skeleton-text" style="width:80rpx;"></view>
+          </view>
+        </view>
+        <view class="skeleton skeleton-title mt-32"></view>
+        <view class="flex gap-16 mt-16">
+          <view class="skeleton" style="width:220rpx;height:320rpx;border-radius:16rpx;flex-shrink:0;"></view>
+          <view class="skeleton" style="width:220rpx;height:320rpx;border-radius:16rpx;flex-shrink:0;"></view>
+          <view class="skeleton" style="width:220rpx;height:320rpx;border-radius:16rpx;flex-shrink:0;"></view>
+        </view>
+        <view class="skeleton skeleton-title mt-32"></view>
+        <view class="flex gap-16 mt-16">
+          <view class="skeleton" style="width:320rpx;height:260rpx;border-radius:16rpx;flex-shrink:0;"></view>
+          <view class="skeleton" style="width:320rpx;height:260rpx;border-radius:16rpx;flex-shrink:0;"></view>
+        </view>
+      </view>
+    </block>
+
+    <!-- ===== 真实内容 ===== -->
+    <block wx:else>
+      <!-- Banner轮播 -->
+      <swiper class="banner-swiper" autoplay circular interval="{{4000}}" current="{{currentBanner}}" bindchange="onBannerChange" indicator-dots indicator-color="rgba(255,255,255,0.35)" indicator-active-color="#FFFFFF">
+        <swiper-item wx:for="{{banners}}" wx:key="id">
+          <view class="banner-slide" style="background: linear-gradient(135deg, {{item.color}}, {{item.color}}dd);" bindtap="onBannerTap">
+            <view class="banner-text">
+              <text class="banner-title">{{item.title}}</text>
+              <text class="banner-subtitle">{{item.subtitle}}</text>
+            </view>
+            <view class="banner-decor">
+              <view class="decor-circle c1"></view>
+              <view class="decor-circle c2"></view>
+              <view class="decor-circle c3"></view>
+            </view>
+          </view>
+        </swiper-item>
+      </swiper>
+
+      <!-- 快捷入口 -->
+      <view class="quick-actions">
+        <view class="action-item" data-type="counselor" bindtap="onQuickAction">
+          <view class="action-icon" style="background:#EEF2FF;"><text class="action-emoji">👨‍⚕️</text></view>
+          <text class="action-label">找咨询师</text>
+        </view>
+        <view class="action-item" data-type="courses" bindtap="onQuickAction">
+          <view class="action-icon" style="background:#FEF3C7;"><text class="action-emoji">📚</text></view>
+          <text class="action-label">公开课</text>
+        </view>
+        <view class="action-item" data-type="video" bindtap="onQuickAction">
+          <view class="action-icon" style="background:#ECFDF5;"><text class="action-emoji">🎬</text></view>
+          <text class="action-label">视频课</text>
+        </view>
+        <view class="action-item" data-type="orders" bindtap="onQuickAction">
+          <view class="action-icon" style="background:#FCE7F3;"><text class="action-emoji">📋</text></view>
+          <text class="action-label">我的预约</text>
+        </view>
+      </view>
+
+      <!-- 为你推荐咨询师 -->
+      <view class="section" wx:if="{{counselors.length > 0}}">
+        <view class="section-header">
+          <text class="section-title">为你推荐</text>
+          <view class="section-more" bindtap="onViewAllCounselors">
+            <text>查看全部</text><text>→</text>
+          </view>
+        </view>
+        <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="counselor-scroll">
+          <view class="counselor-card card-hover" wx:for="{{counselors}}" wx:key="_id" data-id="{{item._id}}" bindtap="onCounselorTap">
+            <view class="counselor-avatar-wrap">
+              <image class="counselor-avatar" src="{{item.avatar || '/images/default-avatar.png'}}" mode="aspectFill"/>
+              <view class="counselor-status {{item.status || 'online'}}"></view>
+            </view>
+            <text class="counselor-name">{{item.name}}</text>
+            <text class="counselor-title">{{item.title}}</text>
+            <view class="counselor-rating">
+              <text class="star-icon">⭐</text><text>{{f.getStarDisplay(item.rating)}}</text>
+              <text class="counselor-count">· {{item.serviceCount || 0}}次咨询</text>
+            </view>
+            <view class="counselor-tags">
+              <text class="tag tag-primary" wx:for="{{item.tags || []}}" wx:for-item="tag" wx:key="*this" wx:if="{{index < 3}}">{{tag}}</text>
+            </view>
+            <view class="counselor-price">
+              <text class="price-symbol">¥</text><text class="price-value">{{item.price || 299}}</text><text class="price-unit">/次</text>
+            </view>
+          </view>
+          <view class="counselor-card counselor-more" bindtap="onViewAllCounselors">
+            <text class="more-icon">→</text>
+            <text class="more-text">查看更多</text>
+          </view>
+        </scroll-view>
+      </view>
+
+      <!-- 热门公开课 -->
+      <view class="section" wx:if="{{courses.length > 0}}">
+        <view class="section-header">
+          <text class="section-title">热门公开课</text>
+          <view class="section-more" bindtap="onViewAllCourses">
+            <text>查看全部</text><text>→</text>
+          </view>
+        </view>
+        <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="course-scroll">
+          <view class="course-card card-hover" wx:for="{{courses}}" wx:key="_id" data-id="{{item._id}}" bindtap="onCourseTap">
+            <image class="course-cover" src="{{item.cover || '/images/default-course.png'}}" mode="aspectFill"/>
+            <view class="course-status-tag" wx:if="{{item.status}}">
+              <text class="status-text">{{item.status === 'upcoming' ? '即将开始' : '报名中'}}</text>
+            </view>
+            <view class="course-info">
+              <text class="course-title text-ellipsis">{{item.title}}</text>
+              <view class="course-meta">
+                <text class="text-sm text-secondary">📅 {{item.date || '待定'}}</text>
+                <text class="text-sm text-secondary">📍 {{item.location || item.city || '待定'}}</text>
+              </view>
+              <view class="course-bottom">
+                <text class="course-price {{item.price === 0 ? 'text-success' : ''}}">{{item.price > 0 ? '¥' + item.price : '免费'}}</text>
+                <text class="course-enroll">{{item.enrollCount || 0}}人已报名</text>
+              </view>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+
+      <!-- 精选视频课 -->
+      <view class="section" wx:if="{{videoCourses.length > 0}}">
+        <view class="section-header">
+          <text class="section-title">精选视频课</text>
+          <view class="section-more" bindtap="onViewAllCourses">
+            <text>更多</text><text>→</text>
+          </view>
+        </view>
+        <view class="video-grid">
+          <view class="video-card card-hover" wx:for="{{videoCourses}}" wx:key="_id" data-id="{{item._id}}" bindtap="onVideoTap">
+            <view class="video-cover-wrap">
+              <image class="video-cover" src="{{item.cover || '/images/default-video.png'}}" mode="aspectFill"/>
+              <view class="video-play-icon">▶</view>
+              <view class="video-duration-tag" wx:if="{{item.duration}}">{{item.duration}}</view>
+            </view>
+            <view class="video-info">
+              <text class="video-title text-ellipsis-2">{{item.title}}</text>
+              <view class="video-meta">
+                <text class="video-price">¥{{item.price || 99}}</text>
+                <text class="video-sales text-xs text-muted">{{f.formatCount(item.sales) || 0}}人学习</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 全部空状态 -->
+      <view class="empty-state" wx:if="{{counselors.length === 0 && courses.length === 0 && videoCourses.length === 0 && !hasError}}">
+        <text class="empty-icon">📭</text>
+        <text class="empty-text">暂无推荐内容</text>
+        <text class="empty-subtext">换个城市试试看？</text>
+      </view>
+    </block>
+
+    <!-- 底部安全区 -->
+    <view style="height:140rpx;"></view>
+  </scroll-view>
+
+  <!-- 新手引导浮层 -->
+  <view class="guide-bubble animate-slideUp" wx:if="{{showGuide}}">
+    <view class="bubble-inner">
+      <text>💡 新用户首次预约享8折优惠</text>
+      <text class="bubble-close" bindtap="onCloseGuide">✕</text>
+    </view>
+  </view>
+</view>

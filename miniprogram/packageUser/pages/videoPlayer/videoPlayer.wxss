@@ -1,0 +1,52 @@
+.page-container { min-height: 100vh; background: #0F172A; }
+
+.loading-wrap { display: flex; justify-content: center; padding: 300rpx 0; }
+.loading-text { font-size: 28rpx; color: #64748B; }
+
+/* 未购买 */
+.no-permission { display: flex; flex-direction: column; align-items: center; padding: 200rpx 64rpx; }
+.lock-icon { font-size: 80rpx; margin-bottom: 32rpx; }
+.lock-title { font-size: 32rpx; color: #E2E8F0; font-weight: 600; }
+.lock-desc { font-size: 26rpx; color: #64748B; margin-top: 12rpx; }
+.lock-btn { margin-top: 48rpx; background: linear-gradient(135deg, #6366F1, #8B5CF6); padding: 20rpx 64rpx; border-radius: 40rpx; }
+.lock-btn text { color: #fff; font-size: 30rpx; font-weight: 600; }
+
+/* 播放器 */
+.player-section { width: 100%; position: relative; background: #000; }
+.player-video { width: 100%; height: 420rpx; }
+.player-back { position: absolute; top: 20rpx; left: 20rpx; width: 60rpx; height: 60rpx; background: rgba(0,0,0,0.4); border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 10; }
+.back-icon { color: #fff; font-size: 32rpx; }
+
+/* 课程信息 */
+.course-info { padding: 24rpx 32rpx; }
+.info-title { font-size: 32rpx; font-weight: 700; color: #E2E8F0; display: block; line-height: 1.4; }
+.info-meta { display: flex; gap: 24rpx; margin-top: 12rpx; }
+.meta-teacher { font-size: 24rpx; color: #6366F1; }
+.meta-chapters { font-size: 24rpx; color: #64748B; }
+
+/* 进度条 */
+.progress-bar-wrap { height: 4rpx; background: #1E293B; margin: 0 32rpx; border-radius: 2rpx; }
+.progress-bar { height: 100%; background: linear-gradient(90deg, #6366F1, #8B5CF6); border-radius: 2rpx; transition: width 0.3s; }
+.progress-time { padding: 8rpx 32rpx 0; text-align: right; }
+.progress-time text { font-size: 22rpx; color: #64748B; }
+
+/* 章节 */
+.chapters-section { padding: 28rpx 32rpx; }
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20rpx; }
+.section-title { font-size: 30rpx; font-weight: 600; color: #E2E8F0; }
+.section-count { font-size: 24rpx; color: #64748B; }
+.chapter-list { display: flex; flex-direction: column; gap: 4rpx; }
+.chapter-item { display: flex; justify-content: space-between; align-items: center; padding: 20rpx 16rpx; border-radius: 12rpx; background: #1E293B; }
+.chapter-item.active { background: rgba(99, 102, 241, 0.12); border: 1rpx solid rgba(99, 102, 241, 0.3); }
+.chapter-left { display: flex; align-items: center; gap: 20rpx; flex: 1; }
+.chapter-num-wrap { width: 52rpx; height: 52rpx; border-radius: 50%; background: #334155; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.chapter-item.active .chapter-num-wrap { background: #6366F1; }
+.chapter-num { font-size: 24rpx; color: #94A3B8; font-weight: 600; }
+.chapter-playing { font-size: 24rpx; color: #fff; }
+.chapter-info { flex: 1; }
+.chapter-title { font-size: 26rpx; color: #CBD5E1; display: block; }
+.chapter-item.active .chapter-title { color: #E2E8F0; font-weight: 500; }
+.chapter-duration { font-size: 22rpx; color: #64748B; margin-top: 4rpx; display: block; }
+.chapter-status { flex-shrink: 0; }
+.status-playing { font-size: 22rpx; color: #6366F1; padding: 4rpx 16rpx; background: rgba(99, 102, 241, 0.12); border-radius: 20rpx; }
+.status-done { font-size: 22rpx; color: #10B981; }

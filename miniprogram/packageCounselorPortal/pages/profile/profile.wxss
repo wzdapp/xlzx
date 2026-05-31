@@ -1,0 +1,10 @@
+.profile-card { background: #fff; border-radius: var(--radius); padding: 32rpx; margin-bottom: 24rpx; box-shadow: var(--shadow); }
+.avatar-section { display: flex; flex-direction: column; align-items: center; padding-bottom: 24rpx; margin-bottom: 24rpx; border-bottom: 1rpx solid var(--border-light); }
+.profile-avatar { width: 120rpx; height: 120rpx; border-radius: 50%; }
+.avatar-name { font-size: 32rpx; font-weight: 700; margin-top: 12rpx; }
+.avatar-title { font-size: 24rpx; color: var(--text-muted); margin-top: 4rpx; }
+.form-item { display: flex; justify-content: space-between; align-items: flex-start; padding: 20rpx 0; border-bottom: 1rpx solid var(--border-light); }
+.form-item:last-child { border-bottom: none; }
+.form-label { font-size: 26rpx; color: var(--text-secondary); flex-shrink: 0; min-width: 140rpx; }
+.form-value { font-size: 26rpx; text-align: right; }
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 8rpx; justify-content: flex-end; }

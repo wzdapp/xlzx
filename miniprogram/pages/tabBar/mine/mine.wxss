@@ -1,0 +1,434 @@
+/* ========== Profile Header ========== */
+.profile-header {
+  position: relative;
+  padding-bottom: 32rpx;
+}
+
+.header-bg {
+  position: absolute; top: 0; left: 0; right: 0; height: 520rpx;
+  background: linear-gradient(160deg, #6366F1, #8B5CF6, #A78BFA);
+  border-radius: 0 0 60rpx 60rpx;
+}
+
+.header-content {
+  position: relative; z-index: 1;
+  padding: calc(env(safe-area-inset-top) + 16rpx) 32rpx 0;
+}
+
+/* ========== Role Switch Entry ========== */
+.role-switch-entry {
+  display: inline-flex; align-items: center; gap: 8rpx;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(20rpx);
+  padding: 10rpx 20rpx;
+  border-radius: 40rpx;
+  margin-bottom: 24rpx;
+}
+
+.role-icon { font-size: 28rpx; }
+
+.role-label {
+  font-size: 24rpx; color: #fff; font-weight: 500;
+}
+
+.role-arrow {
+  font-size: 16rpx; color: rgba(255,255,255,0.7);
+}
+
+/* ========== User Info ========== */
+.user-info-section {
+  display: flex; align-items: center; gap: 20rpx;
+  margin-bottom: 32rpx;
+}
+
+.user-avatar {
+  width: 120rpx; height: 120rpx; border-radius: 50%;
+  border: 4rpx solid rgba(255,255,255,0.4);
+  flex-shrink: 0;
+}
+
+.placeholder-avatar {
+  opacity: 0.6;
+}
+
+.user-name {
+  font-size: 36rpx; font-weight: 700; color: #fff;
+  display: block;
+}
+
+.login-hint {
+  opacity: 0.8;
+  font-size: 30rpx;
+}
+
+.user-phone {
+  font-size: 24rpx; color: rgba(255,255,255,0.85);
+  display: block; margin-top: 4rpx;
+}
+
+.phone-unbind {
+  color: rgba(255,255,255,0.6);
+}
+
+.user-id {
+  font-size: 22rpx; color: rgba(255,255,255,0.65);
+  display: block; margin-top: 4rpx;
+}
+
+/* ========== Stats ========== */
+.stats-row {
+  display: flex; align-items: center; justify-content: space-around;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(20rpx);
+  border-radius: var(--radius);
+  padding: 24rpx;
+}
+
+.stat-item {
+  display: flex; flex-direction: column; align-items: center;
+  flex: 1; padding: 8rpx 0;
+  transition: opacity 0.2s;
+}
+.stat-item:active { opacity: 0.7; }
+
+.stat-num {
+  font-size: 36rpx; font-weight: 800; color: #fff;
+}
+
+.stat-label {
+  font-size: 22rpx; color: rgba(255,255,255,0.7);
+  margin-top: 4rpx;
+}
+
+.stat-divider {
+  width: 2rpx; height: 40rpx;
+  background: rgba(255,255,255,0.2);
+}
+
+/* ========== Role Banner ========== */
+.role-quick-actions {
+  margin: 24rpx;
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.role-banner {
+  display: flex; align-items: center; gap: 16rpx;
+  padding: 24rpx;
+  background: linear-gradient(135deg, #EEF2FF, #F5F3FF);
+  border-bottom: 1rpx solid var(--border-light);
+  transition: background 0.2s;
+}
+
+.role-banner:active {
+  background: linear-gradient(135deg, #E0E7FF, #EDE9FE);
+}
+
+.agent-banner {
+  background: linear-gradient(135deg, #FEF3C7, #FEF9C3);
+}
+
+.role-banner-icon { font-size: 44rpx; }
+
+.role-banner-info { flex: 1; }
+
+.role-banner-title {
+  font-size: 28rpx; font-weight: 700; color: var(--text);
+  display: block;
+}
+
+.role-banner-desc {
+  font-size: 22rpx; color: var(--text-secondary);
+  display: block; margin-top: 4rpx;
+}
+
+.role-banner-arrow {
+  font-size: 32rpx; color: var(--primary);
+}
+
+/* ========== Quick Grid ========== */
+.quick-grid {
+  display: flex; padding: 24rpx;
+}
+
+.quick-grid-item {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; gap: 10rpx;
+  padding: 8rpx 0;
+  transition: opacity 0.2s;
+}
+.quick-grid-item:active { opacity: 0.7; }
+
+.quick-icon-wrap {
+  width: 80rpx; height: 80rpx; border-radius: var(--radius);
+  background: var(--border-light);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.quick-icon { font-size: 36rpx; }
+
+.quick-label { font-size: 22rpx; color: var(--text-secondary); }
+
+/* ========== Menu Section ========== */
+.menu-section { margin: 0 24rpx 16rpx; }
+
+.section-label {
+  font-size: 24rpx; color: var(--text-muted);
+  padding: 8rpx 4rpx; font-weight: 500;
+}
+
+.menu-list {
+  background: var(--card); border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--shadow-sm);
+}
+
+.menu-item {
+  display: flex; align-items: center; padding: 28rpx 24rpx;
+  border-bottom: 1rpx solid var(--border-light);
+}
+.menu-item:last-child { border-bottom: none; }
+
+.menu-icon { font-size: 36rpx; margin-right: 16rpx; }
+
+.menu-title { flex: 1; font-size: 28rpx; color: var(--text); }
+
+.menu-arrow { font-size: 32rpx; color: var(--text-muted); }
+
+.menu-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36rpx;
+  height: 36rpx;
+  padding: 0 8rpx;
+  background: #EF4444;
+  border-radius: 18rpx;
+  margin-right: 12rpx;
+}
+
+.menu-badge text {
+  font-size: 20rpx;
+  color: #FFFFFF;
+  line-height: 1;
+}
+
+/* ========== Version ========== */
+.app-version {
+  text-align: center; padding: 24rpx;
+  font-size: 22rpx; color: var(--text-muted);
+}
+.icp-text {
+  display: block; margin-top: 8rpx;
+  font-size: 20rpx; color: var(--text-muted);
+}
+
+/* ========== Profile Edit Modal ========== */
+.profile-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5); z-index: 400;
+  opacity: 0; visibility: hidden;
+  transition: all 0.3s ease;
+}
+.profile-mask.show { opacity: 1; visibility: visible; }
+
+.profile-modal {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: #fff; z-index: 401;
+  border-radius: 40rpx 40rpx 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.profile-modal.show { transform: translateY(0); }
+
+.profile-modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 32rpx 32rpx 16rpx;
+  border-bottom: 1rpx solid var(--border-light);
+}
+
+.profile-modal-title {
+  font-size: 32rpx; font-weight: 700; color: var(--text);
+}
+
+.profile-modal-close {
+  width: 48rpx; height: 48rpx; border-radius: 50%;
+  background: var(--border-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24rpx; color: var(--text-muted);
+}
+
+.profile-modal-body {
+  padding: 32rpx;
+}
+
+/* 头像选择 */
+.profile-avatar-section {
+  display: flex; justify-content: center;
+  margin-bottom: 32rpx;
+}
+
+.avatar-picker-btn {
+  display: flex; flex-direction: column; align-items: center;
+  background: none; border: none; padding: 0;
+  line-height: 1;
+}
+.avatar-picker-btn::after { border: none; }
+
+.profile-preview-avatar {
+  width: 160rpx; height: 160rpx; border-radius: 50%;
+  border: 4rpx solid var(--primary);
+}
+
+.avatar-picker-tip {
+  font-size: 24rpx; color: var(--primary);
+  margin-top: 16rpx;
+}
+
+/* 昵称 */
+.profile-nickname-section {
+  margin-bottom: 32rpx;
+}
+
+.form-label {
+  font-size: 26rpx; color: var(--text-secondary);
+  display: block; margin-bottom: 12rpx;
+}
+
+.nickname-input {
+  width: 100%; height: 88rpx;
+  background: var(--border-light);
+  border-radius: var(--radius);
+  padding: 0 24rpx;
+  font-size: 30rpx;
+  box-sizing: border-box;
+}
+
+/* 手机号 */
+.profile-phone-section {
+  margin-bottom: 16rpx;
+}
+
+.phone-btn {
+  width: 100%; height: 88rpx;
+  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  color: #fff; font-size: 28rpx; font-weight: 500;
+  border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  border: none;
+}
+.phone-btn::after { border: none; }
+
+.phone-bound {
+  display: flex; align-items: center; gap: 12rpx;
+  padding: 20rpx;
+  background: #ECFDF5;
+  border-radius: var(--radius);
+}
+
+.phone-bound-icon { font-size: 28rpx; }
+
+.phone-bound-text {
+  font-size: 28rpx; color: #065F46; font-weight: 500;
+}
+
+.phone-bound-desc {
+  font-size: 22rpx; color: #6EE7B7;
+  margin-left: auto;
+}
+
+.profile-modal-footer {
+  display: flex; gap: 24rpx;
+  padding: 16rpx 32rpx 32rpx;
+}
+
+.modal-btn {
+  flex: 1; height: 88rpx;
+  border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28rpx; font-weight: 600;
+}
+
+.outline-btn {
+  background: var(--border-light);
+  color: var(--text-secondary);
+}
+
+.gradient-btn {
+  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  color: #fff;
+}
+
+/* ========== Role Switcher Modal ========== */
+.role-switcher-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5); z-index: 300;
+  opacity: 0; visibility: hidden;
+  transition: all 0.3s ease;
+}
+.role-switcher-mask.show { opacity: 1; visibility: visible; }
+
+.role-switcher {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: #fff; z-index: 301;
+  border-radius: 40rpx 40rpx 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.role-switcher.show { transform: translateY(0); }
+
+.switcher-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 32rpx 32rpx 16rpx;
+}
+
+.switcher-title {
+  font-size: 32rpx; font-weight: 700; color: var(--text);
+}
+
+.switcher-close {
+  width: 48rpx; height: 48rpx; border-radius: 50%;
+  background: var(--border-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24rpx; color: var(--text-muted);
+}
+
+.switcher-list { padding: 8rpx 24rpx 24rpx; }
+
+.switcher-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 24rpx; border-radius: var(--radius);
+  margin-bottom: 12rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.2s;
+}
+
+.switcher-item.active {
+  background: #EEF2FF; border-color: var(--primary);
+}
+
+.switcher-item-left {
+  display: flex; align-items: center; gap: 20rpx;
+}
+
+.switcher-item-icon { font-size: 44rpx; }
+
+.switcher-item-label {
+  font-size: 28rpx; font-weight: 600; color: var(--text);
+  display: block;
+}
+
+.switcher-item-desc {
+  font-size: 22rpx; color: var(--text-muted);
+  display: block; margin-top: 4rpx;
+}
+
+.switcher-check {
+  width: 44rpx; height: 44rpx; border-radius: 50%;
+  background: var(--primary); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24rpx; font-weight: 700;
+}

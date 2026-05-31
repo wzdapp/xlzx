@@ -1,0 +1,112 @@
+<view class="page-container">
+  <!-- 检查购买状态 -->
+  <view wx:if="{{checkingPurchase}}" class="loading-wrap">
+    <text class="loading-text">验证权限中...</text>
+  </view>
+
+  <!-- 未购买提示 -->
+  <view wx:elif="{{!hasPurchased}}" class="no-permission">
+    <view class="lock-icon">🔒</view>
+    <text class="lock-title">课程需要购买后才能观看</text>
+    <text class="lock-desc">购买后可永久观看全部章节内容</text>
+    <view class="lock-btn" bindtap="onBuyTap">
+      <text>去购买</text>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:elif="{{loading}}" class="loading-wrap">
+    <text class="loading-text">加载课程中...</text>
+  </view>
+
+  <!-- 播放器 -->
+  <block wx:else>
+    <!-- 视频区域 -->
+    <view class="player-section">
+      <video
+        class="player-video"
+        src="{{videoUrl}}"
+        poster="{{course.cover}}"
+        object-fit="contain"
+        show-center-play-btn="{{!isPlaying}}"
+        show-play-btn="{{true}}"
+        enable-progress-gesture="{{true}}"
+        controls="{{true}}"
+        autoplay="{{false}}"
+        bindplay="onPlay"
+        bindpause="onPause"
+        bindended="onEnded"
+        bindtimeupdate="onTimeUpdate"
+        binderror="onError"
+      />
+      <!-- 返回按钮 -->
+      <view class="player-back" bindtap="onBack">
+        <text class="back-icon">←</text>
+      </view>
+    </view>
+
+    <!-- 课程信息 -->
+    <view class="course-info">
+      <text class="info-title">{{course.title}}</text>
+      <view class="info-meta">
+        <text class="meta-teacher">{{course.teacherName}}</text>
+        <text class="meta-chapters">{{course.chapterCount}}章节</text>
+      </view>
+    </view>
+
+    <!-- 播放进度 -->
+    <view class="progress-bar-wrap">
+      <view class="progress-bar" style="width: {{progress}}%"></view>
+    </view>
+    <view class="progress-time" wx:if="{{duration > 0}}">
+      <text>{{util.formatCurrentTime ? '' : ''}}</text>
+    </view>
+
+    <!-- 章节列表 -->
+    <view class="chapters-section">
+      <view class="section-header">
+        <text class="section-title">课程章节</text>
+        <text class="section-count">{{chapters.length}}章</text>
+      </view>
+      <view class="chapter-list">
+        <view
+          class="chapter-item {{currentChapter === item.index ? 'active' : ''}}"
+          wx:for="{{chapters}}"
+          wx:key="index"
+          data-index="{{item.index}}"
+          bindtap="onChapterTap"
+        >
+          <view class="chapter-left">
+            <view class="chapter-num-wrap">
+              <text class="chapter-num" wx:if="{{currentChapter !== item.index}}">{{item.index + 1}}</text>
+              <text class="chapter-playing" wx:else>▶</text>
+            </view>
+            <view class="chapter-info">
+              <text class="chapter-title">{{item.title || '未命名章节'}}</text>
+              <text class="chapter-duration">⏱ {{item.durationLabel || '--:--'}}</text>
+            </view>
+          </view>
+          <view class="chapter-status">
+            <text wx:if="{{currentChapter === item.index}}" class="status-playing">播放中</text>
+            <text wx:elif="{{item.progress === 100}}" class="status-done">✓</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部间距 -->
+    <view style="height: 40rpx;"></view>
+  </block>
+</view>
+
+<wxs module="util">
+  function formatCurrentTime(seconds) {
+    var m = Math.floor(seconds / 60);
+    var s = Math.floor(seconds % 60);
+    return pad(m) + ':' + pad(s);
+  }
+  function pad(n) {
+    return n < 10 ? '0' + n : '' + n;
+  }
+  module.exports = { formatCurrentTime: formatCurrentTime };
+</wxs>

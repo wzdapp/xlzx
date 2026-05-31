@@ -1,0 +1,178 @@
+<view class="page-container">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <block wx:if="{{!loading && course}}">
+    <!-- 封面区 -->
+    <view class="cover-section">
+      <image class="cover-img" src="{{course.cover || course.thumb}}" mode="aspectFill" />
+      <view class="cover-overlay">
+        <view class="cover-tag">{{course.coverLabel}}</view>
+        <view class="cover-info">
+          <text class="cover-duration">⏱ {{course.durationLabel}}</text>
+          <text class="cover-students">👁 {{course.studentLabel}}人学习</text>
+        </view>
+      </view>
+      <!-- 返回按钮 -->
+      <view class="back-btn" bindtap="onBack">
+        <text class="back-icon">←</text>
+      </view>
+    </view>
+
+    <!-- 课程基本信息 -->
+    <view class="info-section">
+      <text class="course-title">{{course.title || course.name || '未命名课程'}}</text>
+      <view class="course-meta">
+        <view class="meta-rating">
+          <text class="rating-star">⭐</text>
+          <text class="rating-text">{{course.ratingText}}</text>
+        </view>
+        <text class="meta-divider">|</text>
+        <text class="meta-type">{{courseType === 'video' ? '视频课' : '公开课'}}</text>
+        <text class="meta-divider">|</text>
+        <text class="meta-chapters">{{course.chapters.length}}章节</text>
+      </view>
+    </view>
+
+    <!-- 讲师信息 -->
+    <view class="teacher-section">
+      <image class="teacher-avatar" src="{{course.teacherAvatar || '/images/default-avatar.png'}}" mode="aspectFill" />
+      <view class="teacher-info">
+        <text class="teacher-name">{{course.teacherName || '资深讲师'}}</text>
+        <text class="teacher-title">{{course.teacherTitle || '国家二级心理咨询师'}}</text>
+      </view>
+    </view>
+
+    <!-- 课程介绍 -->
+    <view class="desc-section">
+      <view class="section-title">课程介绍</view>
+      <text class="desc-text">{{course.description || course.desc || '暂无课程介绍，请联系客服了解更多信息。'}}</text>
+      <view wx:if="{{course.highlights && course.highlights.length > 0}}" class="highlights">
+        <view class="highlight-item" wx:for="{{course.highlights}}" wx:key="*this">
+          <text class="highlight-dot">•</text>
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 课程大纲 -->
+    <view class="chapters-section">
+      <view class="section-title" bindtap="onToggleChapters">
+        <text>课程大纲（{{course.chapters.length}}章）</text>
+        <text class="expand-icon">{{chaptersExpanded ? '▲' : '▼'}}</text>
+      </view>
+      <view wx:if="{{chaptersExpanded}}" class="chapters-list">
+        <view class="chapter-item {{item.free ? 'free' : ''}}" wx:for="{{course.chapters}}" wx:key="index" data-index="{{index}}" bindtap="onPreviewChapter">
+          <view class="chapter-left">
+            <text class="chapter-index">{{index + 1 < 10 ? '0' + (index + 1) : index + 1}}</text>
+            <view class="chapter-info">
+              <text class="chapter-title">{{item.title}}</text>
+              <text class="chapter-duration">⏱ {{item.duration || '--:--'}}</text>
+            </view>
+          </view>
+          <text class="chapter-status">{{item.free ? '试看' : '🔒'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 用户评价 -->
+    <view class="reviews-section" wx:if="{{reviews.length > 0}}">
+      <view class="section-title">
+        <text>用户评价（{{reviewTotal}}）</text>
+        <text class="section-more">查看全部 ›</text>
+      </view>
+      <view class="review-item" wx:for="{{reviews}}" wx:key="_id">
+        <view class="review-header">
+          <image class="review-avatar" src="{{item.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill" />
+          <view class="review-user">
+            <text class="review-name">{{item.nickName || '匿名用户'}}</text>
+            <text class="review-time">{{item.timeLabel}}</text>
+          </view>
+          <view class="review-stars">
+            <text wx:for="{{item.stars.full}}" wx:key="*this">⭐</text>
+            <text wx:if="{{item.stars.half}}">⭐</text>
+          </view>
+        </view>
+        <text class="review-content">{{item.content || item.comment || '好评'}}</text>
+      </view>
+    </view>
+
+    <!-- 底部间距 -->
+    <view style="height: 140rpx;"></view>
+
+    <!-- 底部购买栏 -->
+    <view class="bottom-bar">
+      <view class="bottom-left">
+        <view class="bottom-favorite" bindtap="onToggleFavorite">
+          <text>{{course.isFavorited ? '❤️' : '🤍'}}</text>
+          <text class="fav-text">{{course.isFavorited ? '已收藏' : '收藏'}}</text>
+        </view>
+        <view class="bottom-price">
+          <text class="price-symbol">¥</text>
+          <text class="price-value">{{price}}</text>
+          <text wx:if="{{course.originalPrice && course.originalPrice > price}}" class="price-original">¥{{course.originalPrice}}</text>
+        </view>
+      </view>
+      <view class="bottom-buy" bindtap="onBuyTap">
+        <text>立即购买</text>
+      </view>
+    </view>
+
+    <!-- 购买面板弹窗 -->
+    <view class="buy-panel {{showBuyPanel ? 'show' : ''}}" wx:if="{{showBuyPanel}}">
+      <view class="buy-mask" bindtap="onCloseBuyPanel"></view>
+      <view class="buy-content">
+        <view class="buy-header">
+          <text class="buy-title">确认购买</text>
+          <text class="buy-close" bindtap="onCloseBuyPanel">✕</text>
+        </view>
+
+        <view class="buy-course-info">
+          <image class="buy-course-cover" src="{{course.cover || course.thumb}}" mode="aspectFill" />
+          <view class="buy-course-text">
+            <text class="buy-course-name">{{course.title || course.name}}</text>
+            <text class="buy-course-type">{{courseType === 'video' ? '视频课程' : '公开课程'}}</text>
+          </view>
+        </view>
+
+        <!-- 套餐选择 -->
+        <view class="package-section" wx:if="{{course.packages && course.packages.length > 1}}">
+          <text class="package-label">选择套餐</text>
+          <view class="package-list">
+            <view class="package-item {{selectedPackage === item.type ? 'active' : ''}}" wx:for="{{course.packages}}" wx:key="type" data-type="{{item.type}}" data-price="{{item.price}}" bindtap="onSelectPackage">
+              <text class="package-name">{{item.label}}</text>
+              <view class="package-price-row">
+                <text class="package-price">¥{{item.price}}</text>
+                <text wx:if="{{item.originalPrice && item.originalPrice > item.price}}" class="package-original">¥{{item.originalPrice}}</text>
+              </view>
+              <view wx:if="{{selectedPackage === item.type}}" class="package-check">✓</view>
+            </view>
+          </view>
+        </view>
+
+        <view class="buy-summary">
+          <text class="sum-label">合计</text>
+          <text class="sum-price">¥{{price}}</text>
+        </view>
+
+        <view class="buy-actions">
+          <button class="buy-submit" bindtap="onSubmitOrder" loading="{{submitting}}" disabled="{{submitting}}">
+            确认支付 ¥{{price}}
+          </button>
+        </view>
+
+        <view class="buy-safe">
+          <text>🔒 安全支付 · 支持微信支付</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 课程不存在 -->
+  <view wx:if="{{!loading && !course}}" class="empty-state">
+    <text class="empty-icon">📭</text>
+    <text class="empty-text">课程不存在或已下架</text>
+  </view>
+</view>

@@ -1,0 +1,43 @@
+<view class="page-container">
+  <view class="agent-header">
+    <view class="agent-bg"></view>
+    <view class="agent-content">
+      <text class="agent-greeting">代理工作台</text>
+      <text class="agent-region">{{agentRegion}} · {{agentLevel}}</text>
+      <view class="agent-earnings">
+        <text class="agent-earnings-label">累计营收</text>
+        <text class="agent-earnings-value">¥{{totalRevenue}}</text>
+      </view>
+    </view>
+  </view>
+  <view class="stats-grid">
+    <view class="stat-card animate-slideUp" wx:for="{{stats}}" wx:key="label" style="animation-delay:{{index*0.08}}s;">
+      <text class="stat-icon">{{item.icon}}</text>
+      <text class="stat-value">{{item.value}}</text>
+      <text class="stat-label">{{item.label}}</text>
+    </view>
+  </view>
+  <view class="section-label">各城市业绩</view>
+  <view class="region-list">
+    <view class="region-item card" wx:for="{{regionStats}}" wx:key="city" style="padding:20rpx 24rpx;">
+      <view class="flex-row justify-between items-center">
+        <text class="font-semibold">📍 {{item.city}}</text>
+        <text class="font-bold text-success">¥{{item.revenue}}</text>
+      </view>
+      <view class="region-bar mt-8"><view class="region-bar-fill" style="width:{{item.orders/maxOrders*100}}%;"></view></view>
+      <text class="text-xs text-muted">{{item.orders}}单</text>
+    </view>
+    <view wx:if="{{regionStats.length === 0 && !loading}}" class="empty-hint"><text class="text-muted">暂无城市业绩数据</text></view>
+  </view>
+  <view class="section-label mt-24">最近动态</view>
+  <view class="activity-list">
+    <view class="activity-item" wx:for="{{recentOps}}" wx:key="_id">
+      <view class="activity-dot"></view>
+      <view class="activity-info">
+        <text class="text-sm">{{item.desc}}</text>
+        <text class="text-xs text-muted">{{item.time}}</text>
+      </view>
+    </view>
+    <view wx:if="{{recentOps.length === 0 && !loading}}" class="empty-hint"><text class="text-muted">暂无动态</text></view>
+  </view>
+</view>

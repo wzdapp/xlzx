@@ -1,0 +1,23 @@
+<view class="page-container">
+  <view class="earnings-header">
+    <view class="header-bg-earnings"></view>
+    <view class="earnings-content">
+      <text class="text-sm text-white">累计收益 (元)</text>
+      <text class="earnings-total">¥{{totalEarnings}}</text>
+      <view class="earnings-sub">
+        <view class="earnings-sub-item"><text class="text-xs text-white">本月</text><text class="text-lg font-bold text-white">¥{{monthlyEarnings}}</text></view>
+        <view class="earnings-sub-item"><text class="text-xs text-white">待结算</text><text class="text-lg font-bold text-white">¥{{pendingEarnings}}</text></view>
+      </view>
+    </view>
+  </view>
+  <view class="section-label">收入明细</view>
+  <view class="tx-list">
+    <view class="tx-item" wx:for="{{transactions}}" wx:key="id">
+      <view class="flex-row justify-between items-center">
+        <view><text class="font-semibold">{{item.user}}</text><text class="text-sm text-muted ml-12">{{item.date}}</text></view>
+        <text class="font-bold text-success">+¥{{item.price}}</text>
+      </view>
+      <text class="text-xs text-muted mt-4" style="display:block;">{{item.status}}</text>
+    </view>
+  </view>
+</view>

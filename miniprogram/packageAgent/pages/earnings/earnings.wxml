@@ -1,0 +1,18 @@
+<view class="page-container">
+  <view class="earnings-header">
+    <view class="header-bg-agent"></view>
+    <view class="earnings-content">
+      <text class="text-sm text-white">累计佣金收益</text>
+      <text class="earnings-total">¥{{commissionTotal}}</text>
+      <view class="earnings-sub"><view class="earnings-sub-item"><text class="text-xs text-white">本月营收</text><text class="text-lg font-bold text-white">¥{{monthly}}</text></view><view class="earnings-sub-item"><text class="text-xs text-white">分成比例</text><text class="text-lg font-bold text-white">{{rate}}</text></view></view>
+    </view>
+  </view>
+  <view class="section-label">佣金明细</view>
+  <view class="records-list">
+    <view class="record-item card" wx:for="{{records}}" wx:key="date" style="padding:20rpx 24rpx;margin-bottom:12rpx;">
+      <view class="flex-row justify-between"><text class="font-semibold">{{item.date}}</text><text class="font-bold text-success">¥{{item.commission}}</text></view>
+      <view class="flex-row justify-between mt-8"><text class="text-sm text-muted">{{item.orders}}单 · 营收¥{{item.revenue}}</text><text class="text-xs text-muted">佣金¥{{item.commission}}</text></view>
+    </view>
+    <view wx:if="{{records.length === 0 && !loading}}" class="empty-hint"><text class="text-muted">暂无佣金记录</text></view>
+  </view>
+</view>

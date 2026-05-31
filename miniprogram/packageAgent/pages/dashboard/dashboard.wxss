@@ -1,0 +1,20 @@
+.agent-header { position: relative; padding: 32rpx; }
+.agent-bg { position: absolute; top: 0; left: 0; right: 0; height: 380rpx; background: linear-gradient(160deg, #F59E0B, #D97706); border-radius: 0 0 48rpx 48rpx; }
+.agent-content { position: relative; z-index: 1; }
+.agent-greeting { font-size: 36rpx; font-weight: 700; color: #fff; display: block; }
+.agent-region { font-size: 24rpx; color: rgba(255,255,255,0.85); margin-top: 4rpx; display: block; }
+.agent-earnings { margin-top: 24rpx; }
+.agent-earnings-label { font-size: 24rpx; color: rgba(255,255,255,0.8); display: block; }
+.agent-earnings-value { font-size: 52rpx; font-weight: 900; color: #fff; display: block; }
+.stats-grid { position: relative; z-index: 1; margin: -20rpx 24rpx 16rpx; display: flex; flex-wrap: wrap; gap: 12rpx; }
+.stat-card { width: calc(50% - 6rpx); background: #fff; border-radius: var(--radius); padding: 20rpx; box-shadow: var(--shadow-md); opacity: 0; animation: slideUp 0.5s ease forwards; }
+.stat-icon { font-size: 32rpx; }
+.stat-value { font-size: 32rpx; font-weight: 800; display: block; margin: 4rpx 0; }
+.stat-label { font-size: 22rpx; color: var(--text-muted); }
+.region-list { padding: 0 24rpx; }
+.region-bar { height: 8rpx; background: var(--border-light); border-radius: 4rpx; overflow: hidden; }
+.region-bar-fill { height: 100%; background: var(--gradient); border-radius: 4rpx; transition: width 0.8s ease; }
+.activity-list { padding: 0 24rpx; }
+.activity-item { display: flex; align-items: flex-start; gap: 16rpx; padding: 16rpx 0; border-bottom: 1rpx solid var(--border-light); }
+.activity-dot { width: 12rpx; height: 12rpx; border-radius: 50%; background: var(--primary); margin-top: 8rpx; flex-shrink: 0; }
+.activity-info { flex: 1; min-width: 0; }

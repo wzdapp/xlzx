@@ -1,0 +1,18 @@
+<view class="page-container p-24">
+  <image class="detail-cover" wx:if="{{detail.cover}}" src="{{detail.cover}}" mode="aspectFill"/>
+  <text class="section-title mt-24">{{detail.title || detail.counselorName || '详情'}}</text>
+  <text class="text-sm text-secondary mt-8" style="display:block;">{{detail.description || detail.speaker || ''}}</text>
+  <view class="divider"></view>
+  <view class="detail-info">
+    <view class="info-row"><text class="text-secondary">日期</text><text>{{detail.date || '-'}}</text></view>
+    <view class="info-row" wx:if="{{detail.time}}"><text class="text-secondary">时间</text><text>{{detail.time}}</text></view>
+    <view class="info-row"><text class="text-secondary">类型</text><text>{{serviceLabel || '-'}}</text></view>
+    <view class="info-row"><text class="text-secondary">费用</text><text class="text-error font-bold">¥{{detail.price || 0}}</text></view>
+    <view class="info-row" wx:if="{{statusLabel}}"><text class="text-secondary">状态</text><text>{{statusLabel}}</text></view>
+  </view>
+  <view class="detail-actions">
+    <view class="gradient-btn flex-1" wx:if="{{detail.status==='paid'}}" bindtap="onContact">联系咨询师</view>
+    <view class="outline-btn flex-1" wx:if="{{detail.status==='paid'}}" bindtap="onCancel">取消预约</view>
+  </view>
+  <view class="gradient-btn w-full mt-24" bindtap="onBack">返回</view>
+</view>

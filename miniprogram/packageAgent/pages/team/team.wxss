@@ -1,0 +1,2 @@
+.team-list { display: flex; flex-direction: column; }
+.team-item { margin: 0 0 16rpx !important; }

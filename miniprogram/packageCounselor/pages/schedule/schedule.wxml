@@ -1,0 +1,22 @@
+<view class="page-container p-24">
+  <text class="section-title">{{currentMonth}}</text>
+  <view class="calendar-grid mt-16">
+    <text class="cal-weekday" wx:for="{{weekDays}}" wx:key="*this">{{item}}</text>
+    <view class="cal-day {{item.isToday ? 'today' : ''}} {{selectedDate === item.date ? 'selected' : ''}} {{!item.day ? 'empty' : ''}}"
+      wx:for="{{calendarData}}" wx:key="index" data-date="{{item.date}}" bindtap="onDateSelect">
+      <text>{{item.day}}</text>
+    </view>
+  </view>
+  <text class="section-title mt-32">可选时间段</text>
+  <view class="time-grid mt-16">
+    <view class="time-slot {{selectedTime === item.time ? 'active' : ''}} {{!item.available ? 'disabled' : ''}}"
+      wx:for="{{timeSlots}}" wx:key="time" data-time="{{item.time}}" data-available="{{item.available}}" bindtap="onTimeSelect">
+      <text>{{item.time}}</text><text class="time-status">{{item.available ? '可约' : '已约'}}</text>
+    </view>
+  </view>
+  <view class="confirm-footer">
+    <view class="gradient-btn w-full" bindtap="onConfirm">
+      <text>确认选择: {{selectedTime || '请选择时间'}}</text>
+    </view>
+  </view>
+</view>

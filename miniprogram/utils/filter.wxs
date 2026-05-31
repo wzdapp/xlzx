@@ -1,0 +1,77 @@
+// WXS格式化工具 - 可在WXML中直接调用
+var formatPrice = function(price) {
+  if (price == null || price === '') return '¥0';
+  return '¥' + Number(price).toFixed(0);
+};
+
+var formatCount = function(num) {
+  if (num == null) return '0';
+  if (num >= 10000) return (num / 10000).toFixed(1) + 'w';
+  if (num >= 1000) return (num / 1000).toFixed(1) + 'k';
+  return String(num);
+};
+
+var getStarDisplay = function(score) {
+  if (!score && score !== 0) return '5.0';
+  return Number(score).toFixed(1);
+};
+
+var getStatusLabel = function(status) {
+  var map = {
+    pending: '待确认', confirmed: '已确认', completed: '已完成', cancelled: '已取消',
+    paid: '已支付', unpaid: '待支付', refunding: '退款中', refunded: '已退款'
+  };
+  return map[status] || status || '';
+};
+
+var getStatusColor = function(status) {
+  var map = {
+    pending: '#F59E0B', confirmed: '#6366F1', completed: '#10B981', cancelled: '#EF4444',
+    paid: '#10B981', unpaid: '#F59E0B', refunding: '#EF4444', refunded: '#94A3B8'
+  };
+  return map[status] || '#94A3B8';
+};
+
+var getRelativeTime = function(dateStr) {
+  if (!dateStr) return '';
+  var getDate = getDate || Date;
+  var now = getDate().getTime();
+  var d = getDate(dateStr).getTime();
+  var diff = now - d;
+  var minute = 60 * 1000;
+  var hour = 60 * minute;
+  var day = 24 * hour;
+  if (diff < minute) return '刚刚';
+  if (diff < hour) return Math.floor(diff / minute) + '分钟前';
+  if (diff < day) return Math.floor(diff / hour) + '小时前';
+  if (diff < 7 * day) return Math.floor(diff / day) + '天前';
+  return dateStr.substr(0, 10);
+};
+
+var getCityName = function(cityId) {
+  var map = { huizhou: '惠州', shenzhen: '深圳', guangzhou: '广州' };
+  return map[cityId] || cityId || '未知';
+};
+
+var getServiceLabel = function(type) {
+  return type === 'online' ? '线上视频' : type === 'offline' ? '线下面询' : type;
+};
+
+var isEmpty = function(val) {
+  if (val == null) return true;
+  if (typeof val === 'string' && val.trim() === '') return true;
+  if (Array.isArray(val) && val.length === 0) return true;
+  return false;
+};
+
+module.exports = {
+  formatPrice: formatPrice,
+  formatCount: formatCount,
+  getStarDisplay: getStarDisplay,
+  getStatusLabel: getStatusLabel,
+  getStatusColor: getStatusColor,
+  getRelativeTime: getRelativeTime,
+  getCityName: getCityName,
+  getServiceLabel: getServiceLabel,
+  isEmpty: isEmpty
+};

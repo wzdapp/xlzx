@@ -1,0 +1,125 @@
+<view class="page-container">
+  <view class="balance-card">
+    <view class="balance-header">
+      <text class="balance-label">可提现佣金（{{commissionRate}}%）</text>
+      <view class="bank-info" bindtap="onBindBank">
+        <text class="bank-label">{{bankInfo.bank}}</text>
+        <text class="bank-arrow">›</text>
+      </view>
+    </view>
+    <text class="balance-value">¥{{commissionBalance}}</text>
+    <view class="balance-meta">
+      <view class="meta-item">
+        <text class="meta-label">待结算佣金</text>
+        <text class="meta-value">¥{{pendingCommission}}</text>
+      </view>
+      <view class="meta-divider"></view>
+      <view class="meta-item">
+        <text class="meta-label">累计佣金</text>
+        <text class="meta-value">¥{{totalCommission}}</text>
+      </view>
+    </view>
+    <view class="withdraw-btn {{commissionBalance >= 100 ? '' : 'disabled'}}" bindtap="onWithdrawTap">
+      <text>提现佣金</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">结算记录</view>
+    <view class="tab-row">
+      <view class="tab-item {{activeTab === index ? 'active' : ''}}" wx:for="{{tabs}}" wx:key="*this" data-index="{{index}}" bindtap="onTabTap">
+        <text>{{item}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{filteredSettlements && filteredSettlements.length > 0}}" class="settle-list">
+      <view class="settle-item" wx:for="{{filteredSettlements}}" wx:key="_id" data-id="{{item._id}}" bindtap="onSettlementTap">
+        <view class="settle-left">
+          <text class="settle-title">佣金提现</text>
+          <text class="settle-time">{{item.timeLabel}}</text>
+          <text class="settle-bank" wx:if="{{item.bankInfo}}">{{item.bankInfo.bank}} {{item.bankInfo.cardNo}}</text>
+        </view>
+        <view class="settle-right">
+          <text class="settle-amount">-¥{{item.amount}}</text>
+          <text class="settle-status" style="color: {{item.statusColor}}">{{item.statusLabel}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{!loading && (!filteredSettlements || filteredSettlements.length === 0)}}" class="empty-mini">
+      <text class="empty-text">暂无结算记录</text>
+    </view>
+
+    <view class="notice-item">
+      <text class="notice-icon">ℹ️</text>
+      <text class="notice-text">佣金按月结算，最低提现金额为¥100，提现后3-5个工作日到账</text>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-state">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 提现弹窗 -->
+  <view class="overlay {{showWithdraw ? 'show' : ''}}" wx:if="{{showWithdraw}}">
+    <view class="mask" bindtap="onCloseWithdraw"></view>
+    <view class="panel">
+      <view class="panel-header">
+        <text class="panel-title">佣金提现</text>
+        <text class="panel-close" bindtap="onCloseWithdraw">✕</text>
+      </view>
+      <view class="panel-body">
+        <text class="panel-label">可提现佣金：¥{{commissionBalance}}</text>
+        <view class="amount-input-wrap">
+          <text class="amount-symbol">¥</text>
+          <input class="amount-input" type="digit" placeholder="请输入金额" value="{{withdrawAmount}}" bindinput="onAmountInput" focus />
+        </view>
+        <view class="amount-actions">
+          <view class="amount-tag" bindtap="onWithdrawAll"><text>全部提现</text></view>
+          <view class="amount-hint"><text>最低提现 ¥100.00</text></view>
+        </view>
+        <view class="bank-card">
+          <text class="bank-card-label">到账银行卡</text>
+          <view class="bank-card-info">
+            <text class="bank-card-bank">🏦 {{bankInfo.bank}}</text>
+            <text class="bank-card-no">{{bankInfo.cardNo}}</text>
+          </view>
+        </view>
+        <view class="arrive-hint"><text>预计3-5个工作日到账</text></view>
+      </view>
+      <view class="panel-footer">
+        <button class="btn-cancel" bindtap="onCloseWithdraw">取消</button>
+        <button class="btn-confirm" bindtap="onConfirmWithdraw" loading="{{withdrawing}}" disabled="{{withdrawing}}">确认提现</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 银行卡绑定弹窗 -->
+  <view class="overlay {{showBankBind ? 'show' : ''}}" wx:if="{{showBankBind}}">
+    <view class="mask" bindtap="onCloseBankBind"></view>
+    <view class="panel">
+      <view class="panel-header">
+        <text class="panel-title">绑定银行卡</text>
+        <text class="panel-close" bindtap="onCloseBankBind">✕</text>
+      </view>
+      <view class="panel-body">
+        <view class="form-group">
+          <text class="form-label">开户银行</text>
+          <input class="form-input" placeholder="如：中国工商银行" value="{{bankFormName}}" bindinput="onBankNameInput" />
+        </view>
+        <view class="form-group">
+          <text class="form-label">银行卡号</text>
+          <input class="form-input" type="number" placeholder="请输入16-19位银行卡号" value="{{bankFormCard}}" bindinput="onBankCardInput" maxlength="19" />
+        </view>
+        <view class="form-group">
+          <text class="form-label">持卡人姓名</text>
+          <input class="form-input" placeholder="请输入持卡人姓名" value="{{bankFormHolder}}" bindinput="onBankHolderInput" />
+        </view>
+      </view>
+      <view class="panel-footer">
+        <button class="btn-cancel" bindtap="onCloseBankBind">取消</button>
+        <button class="btn-confirm" bindtap="onConfirmBankBind">确认绑定</button>
+      </view>
+    </view>
+  </view>
+</view>

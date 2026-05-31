@@ -1,0 +1,38 @@
+<view class="page-container">
+  <view class="dashboard-header">
+    <view class="header-bg-counselor"></view>
+    <view class="header-content">
+      <text class="dashboard-greeting">{{greeting}}，{{counselorName}}</text>
+      <text class="dashboard-date">今天是咨询的好日子 ☀️</text>
+    </view>
+    <view class="stats-grid">
+      <view class="stat-card animate-slideUp" wx:for="{{stats}}" wx:key="label" style="animation-delay:{{index*0.08}}s;">
+        <text class="stat-card-icon">{{item.icon}}</text>
+        <text class="stat-card-value">{{item.value}}</text>
+        <text class="stat-card-label">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+  <view class="quick-section">
+    <text class="section-label">快捷操作</text>
+    <view class="quick-grid-4">
+      <view class="quick-item" wx:for="{{quickActions}}" wx:key="label" data-url="{{item.url}}" bindtap="onMenuTap">
+        <view class="quick-item-icon">{{item.icon}}</view>
+        <text class="quick-item-label">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+  <view class="section-label mt-32">今日预约 ({{todayOrderCount}})</view>
+  <view class="recent-list">
+    <view class="recent-item card" wx:for="{{todayOrders}}" wx:key="_id">
+      <view class="flex-row justify-between items-center">
+        <view><text class="font-semibold">{{item.counselorName || '用户'}}</text><text class="text-sm text-muted ml-12">{{item.serviceType === 'offline' ? '线下面询' : '线上咨询'}}</text></view>
+        <text class="tag tag-primary">{{item.time}}</text>
+      </view>
+      <text class="text-sm text-secondary mt-8" style="display:block;">{{item.packageType || '单次咨询'}} · {{item.price ? '¥' + item.price : ''}}</text>
+    </view>
+    <view wx:if="{{todayOrders.length === 0 && !loading}}" class="empty-hint">
+      <text class="text-muted">今日暂无预约</text>
+    </view>
+  </view>
+</view>

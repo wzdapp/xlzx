@@ -1,0 +1,4 @@
+@import '../../../../packageCounselorPortal/pages/earnings/earnings.wxss';
+.header-bg-agent { position: absolute; top: 0; left: 0; right: 0; height: 320rpx; background: linear-gradient(160deg, #F59E0B, #D97706); border-radius: 0 0 48rpx 48rpx; }
+.records-list { padding: 0 24rpx; }
+.record-item { margin: 0 0 12rpx; }

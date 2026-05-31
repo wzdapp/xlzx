@@ -1,0 +1,140 @@
+<!--课程页-->
+<wxs module="f" src="../../../utils/filter.wxs"></wxs>
+<view class="page-container">
+  <!-- Tab 切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === index ? 'active' : ''}}" wx:for="{{tabs}}" wx:key="*this" data-index="{{index}}" bindtap="onTabTap">{{item}}</view>
+  </view>
+
+  <!-- 公开课 -->
+  <view wx:if="{{activeTab === 0}}">
+    <!-- 状态筛选 -->
+    <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="tab-scroll">
+      <view class="tab-pill {{courseStatus === item.value ? 'active' : ''}}" wx:for="{{courseStatusOptions}}" wx:key="value" data-status="{{item.value}}" bindtap="onCourseStatusChange">{{item.label}}</view>
+    </scroll-view>
+
+    <!-- 骨架屏 -->
+    <block wx:if="{{loading}}">
+      <view class="course-list p-24">
+        <view class="course-skeleton" wx:for="{{[1,2,3]}}" wx:key="*this">
+          <view class="skeleton skeleton-image" style="height:220rpx;"></view>
+          <view class="p-16">
+            <view class="skeleton skeleton-text" style="width:70%;"></view>
+            <view class="skeleton skeleton-text" style="width:50%;margin-top:8rpx;"></view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 公开课列表 -->
+    <scroll-view wx:else scroll-y enhanced show-scrollbar="{{false}}" class="course-scroll-area" bindscrolltolower="onCoursesLoadMore">
+      <view class="course-list">
+        <view class="course-item animate-slideUp card-hover" wx:for="{{courses}}" wx:key="_id" data-id="{{item._id}}" bindtap="onCourseTap" style="animation-delay:{{index*0.05}}s;">
+          <image class="course-item-cover" src="{{item.cover || '/images/default-course.png'}}" mode="aspectFill"/>
+          <view class="course-item-badge {{item.status === 'upcoming' ? 'badge-upcoming' : item.status === 'ongoing' ? 'badge-ongoing' : 'badge-ended'}}" wx:if="{{item.status}}">
+            {{item.status === 'upcoming' ? '即将开始' : item.status === 'ongoing' ? '进行中' : '已结束'}}
+          </view>
+          <view class="course-item-body">
+            <text class="course-item-title text-ellipsis">{{item.title}}</text>
+            <view class="course-item-speaker-row">
+              <text class="text-sm text-secondary">👨‍🏫 {{item.instructor || '特邀讲师'}}</text>
+            </view>
+            <view class="course-item-meta">
+              <view class="meta-tag">
+                <text>📅 {{item.date || '待定'}}</text>
+              </view>
+              <view class="meta-tag">
+                <text>📍 {{f.getCityName(item.city) || item.location || '待定'}}</text>
+              </view>
+              <view class="meta-tag">
+                <text>👥 {{item.enrollCount || 0}}人</text>
+              </view>
+            </view>
+            <view class="course-item-footer">
+              <text class="course-item-price {{item.price === 0 ? 'free' : ''}}">{{item.price > 0 ? '¥' + item.price : '免费'}}</text>
+              <view class="enroll-btn gradient-btn gradient-btn-sm">立即报名</view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="empty-state" wx:if="{{courses.length === 0}}">
+        <text class="empty-icon">📅</text>
+        <text class="empty-text">暂无公开课安排</text>
+        <text class="empty-subtext">精彩课程即将上线，敬请期待</text>
+      </view>
+
+      <view style="height:120rpx;"></view>
+    </scroll-view>
+  </view>
+
+  <!-- 视频课 -->
+  <view wx:if="{{activeTab === 1}}">
+    <!-- 分类筛选 -->
+    <scroll-view wx:if="{{videoCategories.length > 1}}" scroll-x enhanced show-scrollbar="{{false}}" class="tab-scroll">
+      <view class="tab-pill {{activeVideoCategory === item.value ? 'active' : ''}}" wx:for="{{videoCategories}}" wx:key="value" data-cat="{{item.value}}" bindtap="onVideoCategoryChange">{{item.label}}</view>
+    </scroll-view>
+
+    <!-- 视频课网格 -->
+    <scroll-view wx:else scroll-y enhanced show-scrollbar="{{false}}" class="video-scroll-area" bindscrolltolower="onVideosLoadMore">
+      <view class="video-grid-list">
+        <view class="video-grid-item animate-scaleIn card-hover" wx:for="{{videoCourses}}" wx:key="_id" data-id="{{item._id}}" bindtap="onVideoTap" style="animation-delay:{{index*0.04}}s;">
+          <view class="video-grid-cover-wrap">
+            <image class="video-grid-cover" src="{{item.cover || '/images/default-video.png'}}" mode="aspectFill"/>
+            <view class="video-play-btn">▶</view>
+            <view class="video-duration">{{item.duration || '45:00'}}</view>
+            <view class="video-hot-badge" wx:if="{{item.sales > 100}}">🔥热门</view>
+          </view>
+          <view class="video-grid-info">
+            <text class="video-grid-title">{{item.title}}</text>
+            <text class="video-grid-speaker text-xs text-muted" wx:if="{{item.speaker}}">{{item.speaker}}</text>
+            <view class="video-grid-meta">
+              <text class="video-grid-price">¥{{item.price || 99}}</text>
+              <view class="flex items-center gap-4">
+                <text class="text-xs text-muted">⭐ {{f.getStarDisplay(item.rating)}}</text>
+                <text class="text-xs text-muted">{{f.formatCount(item.sales)}}人学习</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="empty-state" wx:if="{{videoCourses.length === 0}}">
+        <text class="empty-icon">🎬</text>
+        <text class="empty-text">暂无视频课程</text>
+        <text class="empty-subtext">专业课程制作中，敬请期待</text>
+      </view>
+
+      <view style="height:120rpx;"></view>
+    </scroll-view>
+
+    <!-- 有分类时用普通scroll-view -->
+    <block wx:if="{{videoCategories.length > 1}}">
+      <scroll-view scroll-y enhanced show-scrollbar="{{false}}" class="video-scroll-area" bindscrolltolower="onVideosLoadMore">
+        <view class="video-grid-list">
+          <view class="video-grid-item animate-scaleIn card-hover" wx:for="{{videoCourses}}" wx:key="_id" data-id="{{item._id}}" bindtap="onVideoTap" style="animation-delay:{{index*0.04}}s;">
+            <view class="video-grid-cover-wrap">
+              <image class="video-grid-cover" src="{{item.cover || '/images/default-video.png'}}" mode="aspectFill"/>
+              <view class="video-play-btn">▶</view>
+              <view class="video-duration">{{item.duration || '45:00'}}</view>
+            </view>
+            <view class="video-grid-info">
+              <text class="video-grid-title">{{item.title}}</text>
+              <view class="video-grid-meta">
+                <text class="video-grid-price">¥{{item.price || 99}}</text>
+                <text class="text-xs text-muted">{{f.formatCount(item.sales)}}人学习</text>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view style="height:120rpx;"></view>
+      </scroll-view>
+
+      <view class="empty-state" wx:if="{{videoCourses.length === 0}}">
+        <text class="empty-icon">🎬</text>
+        <text class="empty-text">暂无视频课程</text>
+        <text class="empty-subtext">专业课程制作中，敬请期待</text>
+      </view>
+    </block>
+  </view>
+</view>

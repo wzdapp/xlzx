@@ -1,0 +1,12 @@
+.calendar-grid { display: flex; flex-wrap: wrap; background: #fff; border-radius: var(--radius); padding: 16rpx; }
+.cal-weekday { width: calc(100%/7); text-align: center; padding: 16rpx 0; font-size: 24rpx; color: var(--text-muted); }
+.cal-day { width: calc(100%/7); text-align: center; padding: 20rpx 0; font-size: 28rpx; border-radius: 50%; }
+.cal-day.empty { visibility: hidden; }
+.cal-day.today { font-weight: 700; color: var(--primary); }
+.cal-day.selected { background: var(--primary); color: #fff; }
+.time-grid { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.time-slot { width: calc(33.33% - 11rpx); padding: 20rpx 0; text-align: center; border-radius: var(--radius-sm); background: var(--border-light); font-size: 26rpx; }
+.time-slot.active { background: #EEF2FF; color: var(--primary); border: 2rpx solid var(--primary); }
+.time-slot.disabled { background: #F1F5F9; color: var(--text-muted); }
+.time-status { font-size: 20rpx; display: block; margin-top: 4rpx; }
+.confirm-footer { position: fixed; bottom: 0; left: 24rpx; right: 24rpx; padding-bottom: calc(env(safe-area-inset-bottom) + 24rpx); }

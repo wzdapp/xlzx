@@ -1,0 +1,110 @@
+<view class="page-container">
+  <!-- Tab -->
+  <view class="tab-row">
+    <view class="tab-item {{activeTab === index ? 'active' : ''}}" wx:for="{{tabs}}" wx:key="*this" data-index="{{index}}" bindtap="onTabTap">
+      <text>{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 列表 -->
+  <view wx:if="{{!loading && list.length > 0}}" class="review-list">
+    <view class="review-item" wx:for="{{list}}" wx:key="_id" data-id="{{item._id}}" bindtap="onViewDetail">
+      <image class="review-avatar" src="{{item.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill" />
+      <view class="review-info">
+        <view class="review-top">
+          <text class="review-name">{{item.name || '未命名'}}</text>
+          <view class="review-status" style="background: {{item.statusColor}}15;">
+            <text style="color: {{item.statusColor}}; font-size: 22rpx;">{{item.statusLabel}}</text>
+          </view>
+        </view>
+        <view class="review-meta">
+          <text class="review-cert">{{item.certLabel}}</text>
+          <text class="review-exp">从业{{item.experience || '0'}}年</text>
+        </view>
+        <view class="review-tags" wx:if="{{item.tags && item.tags.length > 0}}">
+          <text class="review-tag" wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag">{{tag}}</text>
+        </view>
+        <text class="review-time">申请时间：{{item.timeLabel}}</text>
+      </view>
+      <text class="review-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{!loading && list.length === 0}}" class="empty-state">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无审核记录</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 审核详情弹窗 -->
+  <view class="detail-overlay {{showDetail ? 'show' : ''}}" wx:if="{{showDetail && currentItem}}">
+    <view class="detail-mask" bindtap="onCloseDetail"></view>
+    <view class="detail-panel">
+      <view class="detail-header">
+        <text class="detail-title">审核详情</text>
+        <text class="detail-close" bindtap="onCloseDetail">✕</text>
+      </view>
+
+      <scroll-view scroll-y class="detail-body">
+        <image class="detail-avatar" src="{{currentItem.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill" />
+        <text class="detail-name">{{currentItem.name || '未命名'}}</text>
+        <text class="detail-cert">{{currentItem.certLabel}}</text>
+
+        <view class="detail-row">
+          <text class="detail-label">性别</text>
+          <text class="detail-value">{{currentItem.gender || '未知'}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">所在地</text>
+          <text class="detail-value">{{currentItem.city || '未知'}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">从业年限</text>
+          <text class="detail-value">{{currentItem.experience || '0'}}年</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">擅长领域</text>
+          <text class="detail-value">{{currentItem.skills || currentItem.tags || '暂无'}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">咨询价格</text>
+          <text class="detail-value" style="color:#EF4444">¥{{currentItem.price || 299}}/次</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">服务类型</text>
+          <text class="detail-value">{{currentItem.serviceTypes || '线上/线下'}}</text>
+        </view>
+
+        <view wx:if="{{currentItem.intro || currentItem.description}}" class="detail-desc">
+          <text class="detail-label">个人简介</text>
+          <text class="detail-desc-text">{{currentItem.intro || currentItem.description}}</text>
+        </view>
+
+        <view wx:if="{{currentItem.status !== 'pending' && currentItem.reviewNote}}" class="detail-review">
+          <text class="detail-label">审核备注</text>
+          <text class="detail-review-text">{{currentItem.reviewNote}}</text>
+        </view>
+
+        <!-- 审核输入 -->
+        <view wx:if="{{currentItem.status === 'pending'}}" class="review-input-section">
+          <text class="detail-label">审核意见（选填）</text>
+          <textarea class="review-textarea" placeholder="输入审核意见..." value="{{reviewNote}}" bindinput="onNoteInput" maxlength="200" />
+        </view>
+      </scroll-view>
+
+      <!-- 操作按钮 -->
+      <view wx:if="{{currentItem.status === 'pending'}}" class="detail-actions">
+        <button class="btn-reject" bindtap="onReject">拒绝</button>
+        <button class="btn-approve" bindtap="onApprove">通过</button>
+      </view>
+      <view wx:else class="detail-actions">
+        <button class="btn-close" bindtap="onCloseDetail">关闭</button>
+      </view>
+    </view>
+  </view>
+</view>

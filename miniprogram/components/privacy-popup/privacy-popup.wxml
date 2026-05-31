@@ -1,0 +1,42 @@
+<!--隐私协议弹窗-->
+<view class="privacy-mask {{show ? 'show' : ''}}">
+  <view class="privacy-popup">
+    <view class="privacy-header">
+      <text class="privacy-icon">🔒</text>
+      <text class="privacy-title">用户协议与隐私政策</text>
+      <text class="privacy-subtitle">欢迎使用心灵驿站</text>
+    </view>
+
+    <view class="privacy-body">
+      <text class="privacy-text">感谢您信任并使用心灵驿站心理咨询服务平台。我们非常重视您的个人信息和隐私保护。在使用我们的服务前，请您仔细阅读并充分理解以下协议：</text>
+
+      <view class="privacy-links">
+        <text class="privacy-link" bindtap="onViewPrivacy">《隐私政策》</text>
+        <text class="privacy-link" bindtap="onViewUserAgreement">《用户服务协议》</text>
+      </view>
+
+      <text class="privacy-summary">
+        核心内容概要：
+        • 我们会收集您的昵称、头像、手机号等基本信息
+        • 心理咨询过程录音仅用于质量监管和专业督导
+        • 您的个人信息和咨询内容将严格保密
+        • 您可以随时在设置中管理您的隐私授权
+        • 未经您明确同意，我们不会将您的信息共享给第三方
+      </text>
+    </view>
+
+    <view class="privacy-footer">
+      <view class="privacy-checkbox-section" bindtap="onCheckboxChange">
+        <view class="checkbox {{agreed ? 'checked' : ''}}">
+          <text wx:if="{{agreed}}">✓</text>
+        </view>
+        <text class="checkbox-label">我已阅读并同意上述协议</text>
+      </view>
+
+      <view class="privacy-buttons">
+        <view class="privacy-btn disagree-btn" bindtap="onDisagree">不同意并退出</view>
+        <view class="privacy-btn agree-btn {{agreed ? 'active' : ''}}" bindtap="onAgree">同意并继续</view>
+      </view>
+    </view>
+  </view>
+</view>

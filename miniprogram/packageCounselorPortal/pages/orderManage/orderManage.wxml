@@ -1,0 +1,27 @@
+<view class="page-container">
+  <view class="tab-header bg-white">
+    <view class="tab-item {{activeTab===index?'active':''}}" wx:for="{{tabs}}" wx:key="*this" data-index="{{index}}" bindtap="onTabTap">{{item}}</view>
+  </view>
+  <view class="order-list">
+    <view class="order-card" wx:for="{{orders}}" wx:key="_id">
+      <view class="flex-row justify-between">
+        <view><text class="font-semibold">{{item.counselorName || '用户'}}{{(item._openid || '').slice(-4)}}</text><text class="text-sm text-muted ml-12">{{item.date}} {{item.time}}</text></view>
+        <text class="font-bold text-error">¥{{item.price}}</text>
+      </view>
+      <text class="text-sm text-secondary mt-8" style="display:block;">{{item.serviceType === 'offline' ? '线下面询' : '线上视频'}} · {{item.packageType || '单次咨询'}}</text>
+      <view class="order-btns mt-16" wx:if="{{item.status==='paid'}}">
+        <view class="reject-btn" data-id="{{item._id}}" bindtap="onReject">拒绝</view>
+        <view class="gradient-btn" data-id="{{item._id}}" bindtap="onConfirm" style="padding:12rpx 32rpx;font-size:24rpx;">确认预约</view>
+      </view>
+      <view wx:if="{{item.status==='confirmed'}}">
+        <view class="flex-row justify-between items-center mt-12">
+          <text class="tag tag-success">已确认</text>
+          <view class="outline-btn" data-id="{{item._id}}" bindtap="onComplete" style="padding:8rpx 24rpx;font-size:22rpx;">完成服务</view>
+        </view>
+      </view>
+      <text class="tag tag-outline" wx:if="{{item.status==='completed'}}">已完成</text>
+      <text class="tag tag-error" wx:if="{{item.status==='cancelled'}}">已取消</text>
+    </view>
+    <view wx:if="{{orders.length === 0 && !loading}}" class="empty-hint"><text class="text-muted">暂无数据</text></view>
+  </view>
+</view>
